@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AFRICA CHALLENGE</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F2F4FF; --surface:#FFFFFF; --text:#14123A; --muted:#5B5985; --line:#D9DCF5; --accent:#2B3FD6;
+  --cobalt:#2B3FD6; --sun:#FFC21A; --coral:#FF5B2E; --green:#0B7F3D; --ink:#14123A;
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:dark;--bg:#0E0D24;--surface:#1A1840;--text:#F1F0FF;--muted:#A7A5D6;--line:#2E2B66;--accent:#9BA6FF;}
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--text);line-height:1.45;-webkit-tap-highlight-color:transparent}
+button,a,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:92px}
+
+/* En-tête */
+.wax{height:20px;background:
+  radial-gradient(circle at 10px 10px,var(--sun) 0 3px,transparent 3.5px),
+  radial-gradient(circle at 10px 10px,var(--coral) 0 6px,transparent 6.5px),
+  radial-gradient(circle at 10px 10px,var(--cobalt) 0 9px,transparent 9.5px),
+  var(--ink);
+  background-size:20px 20px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:14px 18px 6px}
+.logo{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:.95;direction:ltr;text-align:start}
+.right{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.lang{display:flex;align-items:center;gap:4px}
+.lang select{min-height:40px;max-width:100px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--text);font-weight:700;font-size:14px;padding:0 8px}
+.pts{background:var(--sun);color:var(--ink);font-weight:800;padding:8px 12px;border-radius:999px;font-size:15px;white-space:nowrap}
+main{padding:12px 16px}
+
+/* Accueil */
+.hero{background:var(--cobalt);color:#fff;border-radius:28px;padding:20px 18px 18px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hero h2{font-size:15px;font-weight:700}
+.streak{background:rgba(255,255,255,.2);padding:5px 10px;border-radius:999px;font-size:14px;font-weight:700}
+.hq{font-size:24px;font-weight:900;line-height:1.2;letter-spacing:-.015em;margin:14px 0}
+.hfb{font-weight:700;margin-top:12px;min-height:22px}
+.hcount{font-size:14px;margin-top:2px}
+.opts{display:grid;gap:10px}
+.opt{min-height:52px;border-radius:16px;border:2px solid transparent;background:#fff;color:var(--ink);font-weight:700;font-size:17px;text-align:start;padding:12px 16px;cursor:pointer}
+.opt:active,.tile:active,.mc:active{transform:scale(.98)}
+.opt:disabled{cursor:default}
+.qcard .opt{background:var(--bg);color:var(--text);border-color:var(--line)}
+.opt.good,.qcard .opt.good{background:#CFF5DC;border-color:#0B7F3D;color:#14123A}
+.opt.bad,.qcard .opt.bad{background:#FFD9CF;border-color:#D1370F;color:#14123A}
+.ad{margin:14px 0;border:2px dashed var(--line);border-radius:16px;padding:14px;text-align:center;color:var(--muted);font-size:13px}
+.ad b{display:block;font-size:12px;font-weight:700}
+.sec{font-size:18px;font-weight:800;margin:22px 2px 10px}
+.tiles{display:grid;gap:12px}
+.tile{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;border-radius:24px;padding:18px 20px;text-align:start;cursor:pointer;min-height:104px}
+.tile b{display:block;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.tile .d{display:block;font-size:15px;margin-top:2px}
+.tile .em{font-size:44px;line-height:1}
+.t-foot{background:var(--green);color:#fff}
+.t-brain,.t-speed{background:var(--coral);color:var(--ink)}
+.t-daily{background:var(--sun);color:var(--ink)}
+.t-mem{background:var(--cobalt);color:#fff}
+.foot{margin:24px 2px 0;font-size:13px;color:var(--muted)}
+
+/* Quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.link{background:none;border:0;color:var(--text);font-weight:700;text-decoration:underline;padding:10px 4px;min-height:44px;cursor:pointer}
+.timer{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.timer i{display:block;height:100%;width:100%;background:var(--coral)}
+.qcard{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:18px}
+.qtitle{font-size:21px;font-weight:800;line-height:1.25;margin-bottom:12px}
+#qclues{list-style:none;padding:0;margin-bottom:10px}
+#qclues li{border-inline-start:4px solid var(--sun);padding:4px 10px;margin:8px 0;font-size:17px}
+.ghost{background:none;border:2px solid var(--line);color:var(--text);border-radius:14px;min-height:44px;padding:8px 14px;font-weight:700;cursor:pointer;margin-bottom:12px}
+.fb{min-height:24px;font-weight:700;margin:12px 2px}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--cobalt);color:#fff;font-size:18px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;padding:0 12px}
+.cta.alt{background:var(--green)}
+.cta.line{background:none;color:var(--text);border:2px solid var(--line)}
+
+/* Jeux quotidiens */
+.stat{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin:4px 2px 0}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0;direction:ltr}
+.mc{aspect-ratio:1;border:2px solid transparent;border-radius:16px;background:var(--cobalt);color:#fff;font-size:30px;font-weight:800;cursor:pointer}
+.mc.up{background:var(--surface);color:var(--text);border-color:var(--line)}
+.mc.done{background:#CFF5DC;border-color:#0B7F3D;color:#14123A}
+.arena{position:relative;height:360px;border-radius:24px;background:var(--surface);border:2px solid var(--line);overflow:hidden;margin-top:12px;direction:ltr}
+.tg{position:absolute;width:66px;height:66px;border-radius:50%;border:0;font-size:34px;background:var(--sun);cursor:pointer}
+.tg.red{background:var(--coral)}
+.help{margin:6px 2px;color:var(--muted);font-size:15px}
+
+/* Résultat */
+.res{text-align:center;padding:26px 18px;background:var(--surface);border:2px solid var(--line);border-radius:28px}
+.res .big{font-size:56px;line-height:1.1}
+.res h2{font-size:26px;font-weight:900;letter-spacing:-.02em;margin:6px 0}
+.res .rp{font-size:34px;font-weight:900;color:var(--accent)}
+.stack{display:grid;gap:10px;margin-top:14px}
+
+/* Classement + infos */
+.rank{list-style:none;padding:0;display:grid;gap:8px}
+.rank li{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:700}
+.rank .n{width:26px;font-weight:900;color:var(--muted)}
+.rank .nm{flex:1}
+.rank .nm small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.rank li.me{background:var(--sun);color:var(--ink);border-color:var(--sun)}
+.rank li.me .n,.rank li.me .nm small{color:var(--ink)}
+.doc h3{font-size:18px;font-weight:800;margin:20px 0 6px}
+.doc p{max-width:60ch}
+
+/* Profil et cagnotte */
+.card{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:18px;margin-bottom:14px}
+.card h2{font-size:20px;font-weight:900;letter-spacing:-.02em;margin-bottom:10px}
+.phead{display:flex;align-items:center;gap:14px}
+.phead b{display:block;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.avatar{width:72px;height:72px;flex:none;border-radius:50%;background:var(--cobalt);color:#fff;font-size:34px;font-weight:900;display:grid;place-items:center;border:4px solid var(--sun)}
+.badge{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;margin-top:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stats div{background:var(--bg);border-radius:16px;padding:12px}
+.stats strong{display:block;font-size:24px;font-weight:900;color:var(--accent)}
+.stats span{font-size:14px;color:var(--muted)}
+.field{display:grid;gap:6px;margin-bottom:12px;font-weight:700}
+.field input,.field select{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--text);padding:0 14px;font-size:17px}
+.field input:focus-visible,.field select:focus-visible{outline-color:var(--accent);border-color:var(--accent)}
+.err{color:#C2300B;font-weight:700;min-height:22px;margin-bottom:8px}
+.ok{color:#0B7F3D;font-weight:700;min-height:22px;margin-bottom:8px}
+@media (prefers-color-scheme:dark){.err{color:#FF8A6B}.ok{color:#5FD48A}}
+.wbal{background:var(--cobalt);color:#fff;border-radius:28px;padding:20px 18px;margin-bottom:14px}
+.wbal .n{font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.wbal .f{font-size:20px;font-weight:700;margin-top:2px}
+.wbal small{display:block;margin-top:8px;font-size:14px}
+.hist{list-style:none;padding:0;display:grid;gap:8px}
+.hist li{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.note{font-size:14px;color:var(--muted);margin:8px 2px}
+
+.app.locked .pts,.app.locked .nav{display:none}
+.app.at-welcome .lang{display:none}
+.app.locked{padding-bottom:24px}
+.welcome h2{font-size:26px;line-height:1.15}
+.wl{font-weight:700;margin:14px 0 8px}
+.langs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.langs button{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--text);font-weight:800;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border-radius:16px;padding:5px;margin:14px 0 16px}
+.seg button{min-height:44px;border:0;border-radius:12px;background:none;color:var(--muted);font-weight:800;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--cobalt);color:#fff}
+.check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-size:15px}
+.check input{width:22px;height:22px;margin-top:2px;flex:none}
+.or{text-align:center;color:var(--muted);margin:14px 0 10px;font-weight:700}
+
+.field textarea{width:100%;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--text);padding:12px 14px;font-size:17px;resize:vertical;font-family:inherit}
+.field textarea:focus-visible,.field input[type=date]:focus-visible{outline-color:var(--accent);border-color:var(--accent)}
+.announce{border-color:var(--sun);border-width:3px}
+.announce p{white-space:pre-wrap}
+.paybtn{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--text);font-weight:800;cursor:pointer;padding:0 12px;white-space:nowrap;align-self:center}
+.paybtn[aria-pressed=true]{background:#CFF5DC;border-color:#0B7F3D;color:#14123A}
+.nav.has-admin{grid-template-columns:repeat(5,1fr)}
+.nav.has-admin button{font-size:12px}
+
+/* Navigation + pub récompensée */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.nav button{background:none;border:0;font-weight:700;font-size:13px;color:var(--muted);min-height:54px;border-radius:14px;cursor:pointer;display:grid;gap:2px;place-items:center}
+.nav button[aria-current=page]{color:var(--text);background:var(--bg)}
+.nav .i{font-size:20px;line-height:1}
+.ov{position:fixed;inset:0;background:rgba(10,9,30,.94);display:grid;place-items:center;padding:24px;z-index:10;color:#fff;text-align:center}
+.ov .box{max-width:340px;display:grid;gap:14px}
+.ov .box p{font-size:20px;font-weight:800}
+.ov .box small{font-size:14px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="wax" aria-hidden="true"></div>
+    <div class="bar">
+      <h1 class="logo">AFRICA<br>CHALLENGE</h1>
+      <div class="right">
+        <label class="lang"><span aria-hidden="true">🌐</span><select id="lang" data-i18n-aria="langAria"></select></label>
+        <div class="pts" aria-live="polite"><span aria-hidden="true">⭐</span> <span id="pts">0</span> <span data-i18n="pts">pts</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Connexion -->
+    <section id="v-auth">
+      <div class="card welcome">
+        <h2 data-i18n="authTitle"></h2>
+        <p class="note" data-i18n="authSub"></p>
+        <div class="seg" role="tablist">
+          <button type="button" role="tab" id="tab-login" aria-selected="true" data-i18n="authLogin"></button>
+          <button type="button" role="tab" id="tab-signup" aria-selected="false" data-i18n="authSignup"></button>
+        </div>
+        <form id="aform" novalidate>
+          <label class="field"><span data-i18n="authEmail"></span><input id="amail" type="email" dir="ltr" autocomplete="email" inputmode="email"></label>
+          <label class="field"><span data-i18n="authPass"></span><input id="apass" type="password" dir="ltr" autocomplete="current-password"></label>
+          <label class="check" id="f-terms" hidden><input type="checkbox" id="aterms"><span data-i18n="authTerms"></span></label>
+          <p class="err" id="aerr" role="alert"></p>
+          <button class="cta" id="asubmit" type="submit"></button>
+        </form>
+        <p class="or" data-i18n="authOr"></p>
+        <button class="cta line" id="agoogle" type="button" data-i18n="authGoogle"></button>
+        <p class="note" data-i18n="authNote"></p>
+      </div>
+    </section>
+
+    <!-- Bienvenue (premier lancement) -->
+    <section id="v-welcome">
+      <div class="card welcome">
+        <h2 data-i18n="welTitle"></h2>
+        <p class="note" data-i18n="welSub"></p>
+        <p class="wl" data-i18n="welLang"></p>
+        <div class="langs" id="wlangs"></div>
+        <form id="obform" novalidate>
+          <label class="field"><span data-i18n="nick"></span><input id="obname" type="text" maxlength="20" autocomplete="nickname"></label>
+          <label class="field"><span data-i18n="continentL"></span><select id="obcont"></select></label>
+          <label class="field"><span data-i18n="countryL"></span><select id="obcountry"></select></label>
+          <label class="field"><span data-i18n="refCodeL"></span><input id="obref" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" maxlength="12"></label>
+          <p class="err" id="oberr" role="alert"></p>
+          <button class="cta" type="submit" data-i18n="welStart"></button>
+        </form>
+        <p class="note" data-i18n="welNote"></p>
+      </div>
+    </section>
+
+    <!-- Accueil -->
+    <section id="v-home" hidden>
+      <div class="hero">
+        <div class="hero-top">
+          <h2 data-i18n="heroTitle">Question du jour</h2>
+          <span class="streak" id="streak">🔥 0</span>
+        </div>
+        <p class="hq" id="hq"></p>
+        <div class="opts" id="hopts"></div>
+        <p class="hfb" id="hfb" aria-live="polite"></p>
+        <p class="hcount" id="hcount"></p>
+      </div>
+
+      <aside class="ad"><b data-i18n="adLabel">Publicité</b><span data-i18n="adSlot">Emplacement Google AdSense (démonstration)</span></aside>
+
+      <button class="tile t-mem" data-go="pool"><span><b data-i18n="poolBanner">Cagnotte du mois</b><span class="d" data-i18n="poolBannerDesc">Les 5 meilleurs se partagent des prix en FCFA</span></span><span class="em" aria-hidden="true">💰</span></button>
+
+      <h2 class="sec" data-i18n="choose">Choisis ton défi</h2>
+      <div class="tiles">
+        <button class="tile t-foot" data-start="foot"><span><b data-i18n="tFoot">Défi Football</b><span class="d" data-i18n="tFootD"></span></span><span class="em" aria-hidden="true">⚽</span></button>
+        <button class="tile t-brain" data-start="brain"><span><b data-i18n="tBrain">Quiz Intelligence</b><span class="d" data-i18n="tBrainD"></span></span><span class="em" aria-hidden="true">🧠</span></button>
+        <button class="tile t-daily" data-go="daily"><span><b data-i18n="tDaily">Défi Quotidien</b><span class="d" data-i18n="tDailyD"></span></span><span class="em" aria-hidden="true">🎯</span></button>
+      </div>
+      <p class="foot" data-i18n="demoNote"></p>
+    </section>
+
+    <!-- Quiz -->
+    <section id="v-quiz" hidden>
+      <div class="qhead"><button class="link" data-go="home" data-i18n="quit">Quitter</button><span id="qcount"></span></div>
+      <div class="timer" aria-hidden="true"><i id="qbar"></i></div>
+      <div class="qcard">
+        <p class="qtitle" id="qtitle"></p>
+        <ul id="qclues"></ul>
+        <button class="ghost" id="qclue" data-i18n="clueBtn"></button>
+        <div class="opts" id="qopts"></div>
+      </div>
+      <p class="fb" id="qfb" aria-live="polite"></p>
+      <button class="cta" id="qnext" hidden></button>
+    </section>
+
+    <!-- Défi quotidien -->
+    <section id="v-daily" hidden>
+      <h2 class="sec" data-i18n="dailyTitle"></h2>
+      <div class="tiles">
+        <button class="tile t-mem" data-start="memory"><span><b data-i18n="memT"></b><span class="d" data-i18n="memD"></span></span><span class="em" aria-hidden="true">🧩</span></button>
+        <button class="tile t-speed" data-start="speed"><span><b data-i18n="speedT"></b><span class="d" data-i18n="speedD"></span></span><span class="em" aria-hidden="true">⚡</span></button>
+      </div>
+    </section>
+
+    <section id="v-memory" hidden>
+      <div class="qhead"><button class="link" data-go="daily" data-i18n="quit"></button><span data-i18n="memT"></span></div>
+      <div class="stat"><span data-i18n="moves"></span><span id="mmoves">0</span></div>
+      <div class="mgrid" id="mgrid"></div>
+      <p class="help" data-i18n="memHelp"></p>
+    </section>
+
+    <section id="v-speed" hidden>
+      <div class="qhead"><button class="link" data-go="daily" data-i18n="quit"></button><span data-i18n="speedT"></span></div>
+      <div class="stat"><span id="xtime"></span><span id="xscore"></span></div>
+      <div class="arena" id="arena"></div>
+      <p class="help" data-i18n="speedHelp"></p>
+    </section>
+
+    <!-- Résultat -->
+    <section id="v-result" hidden>
+      <div class="res">
+        <div class="big" id="remoji" aria-hidden="true">🏁</div>
+        <h2 id="rtitle"></h2>
+        <p class="rp" id="rpts"></p>
+        <p id="rdetail"></p>
+        <div class="stack">
+          <button class="cta alt" id="rdouble" data-i18n="dbl"></button>
+          <button class="cta line" id="ragain" data-i18n="again"></button>
+          <button class="cta line" data-go="home" data-i18n="home"></button>
+        </div>
+      </div>
+      <aside class="ad"><b data-i18n="adLabel"></b><span data-i18n="adSlot"></span></aside>
+    </section>
+
+    <!-- Classement -->
+    <section id="v-rank" hidden>
+      <h2 class="sec" data-i18n="rankTitle"></h2>
+      <ol class="rank" id="ranklist"></ol>
+      <aside class="ad"><b data-i18n="adLabel"></b><span data-i18n="adSlot"></span></aside>
+      <p class="foot" data-i18n="rankFoot"></p>
+    </section>
+
+    <!-- Cagnotte -->
+    <section id="v-pool" hidden>
+      <div class="card announce" id="poolannounce" hidden>
+        <h2 data-i18n="poolMsgTitle"></h2>
+        <p id="poolmsg"></p>
+        <p class="note" id="pooldates"></p>
+      </div>
+      <div class="wbal">
+        <p data-i18n="poolTitle"></p>
+        <p class="n" id="poolamt">0</p>
+        <p class="f" id="pooldays"></p>
+        <small data-i18n="poolSmall"></small>
+      </div>
+      <div class="card">
+        <h2 data-i18n="yourPlace"></h2>
+        <p id="myrank"></p>
+        <p class="note" id="mynext"></p>
+      </div>
+      <div class="card">
+        <h2 data-i18n="prizesT"></h2>
+        <ul class="hist" id="prizes"></ul>
+      </div>
+      <form class="card" id="pyform" novalidate>
+        <h2 data-i18n="recvT"></h2>
+        <label class="field"><span data-i18n="recvIn"></span><select id="pyop"></select></label>
+        <p class="note" id="pyphone"></p>
+        <p class="err" id="pyerr" role="alert"></p>
+        <p class="ok" id="pyok" aria-live="polite"></p>
+        <button class="cta alt" type="submit" data-i18n="save"></button>
+      </form>
+      <button class="ghost" id="wdemo" type="button" data-i18n="demoAdd"></button>
+      <p class="note" data-i18n="poolNote"></p>
+    </section>
+
+    <!-- Profil -->
+    <section id="v-profile" hidden>
+      <div class="card">
+        <div class="phead">
+          <div class="avatar" id="pav" aria-hidden="true">J</div>
+          <div><b id="pnamebig"></b><span class="badge" id="plevel"></span></div>
+        </div>
+        <div class="stats">
+          <div><strong id="st-total">0</strong><span data-i18n="stTotal"></span></div>
+          <div><strong id="st-streak">0</strong><span data-i18n="stStreak"></span></div>
+          <div><strong id="st-games">0</strong><span data-i18n="stGames"></span></div>
+          <div><strong id="st-best">0</strong><span data-i18n="stBest"></span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="refTitle"></h2>
+        <p data-i18n="refDesc"></p>
+        <label class="field" style="margin-top:12px"><span data-i18n="refYourLink"></span><input id="reflink" type="text" dir="ltr" readonly></label>
+        <button class="cta" id="refcopy" type="button" data-i18n="refCopy"></button>
+        <p class="ok" id="refok" aria-live="polite"></p>
+        <div class="stats">
+          <div><strong id="ref-n">0</strong><span data-i18n="refCount"></span></div>
+          <div><strong id="ref-p">0</strong><span data-i18n="refEarned"></span></div>
+        </div>
+        <button class="ghost" id="refdemo" type="button" style="margin-top:12px" data-i18n="refDemo"></button>
+      </div>
+      <form class="card" id="pform" novalidate>
+        <h2 data-i18n="myProf"></h2>
+        <label class="field"><span data-i18n="nick"></span><input id="pname" type="text" maxlength="20" autocomplete="nickname"></label>
+        <label class="field"><span data-i18n="continentL"></span><select id="pcont"></select></label>
+        <label class="field"><span data-i18n="countryL"></span><select id="pcountry"></select></label>
+        <label class="field"><span data-i18n="phoneL"></span><input id="pphone" type="tel" dir="ltr" inputmode="tel" autocomplete="tel"></label>
+        <p class="err" id="perr" role="alert"></p>
+        <p class="ok" id="pok" aria-live="polite"></p>
+        <button class="cta" type="submit" data-i18n="save"></button>
+      </form>
+      <button class="cta line" data-go="info" data-i18n="about"></button>
+      <button class="cta line" id="plogout" data-i18n="logout" style="margin-top:10px"></button>
+      <label class="check" style="margin-top:18px"><input type="checkbox" id="admtoggle"><span>Mode démo : afficher le site comme le créateur (admin)</span></label>
+    </section>
+
+    <!-- Admin (visible uniquement par le créateur) -->
+    <section id="v-admin" hidden>
+      <h2 class="sec">Espace administrateur</h2>
+      <p class="note">Seul le créateur du site voit cette page. Les joueurs n'ont pas ce bouton.</p>
+      <form class="card" id="adform" novalidate>
+        <h2>Ma cagnotte</h2>
+        <label class="field"><span>Montant total (FCFA)</span><input id="adamt" type="number" inputmode="numeric" min="0"></label>
+        <label class="field"><span>Début de la cagnotte</span><input id="adstart" type="date"></label>
+        <label class="field"><span>Fin de la cagnotte</span><input id="adend" type="date"></label>
+        <label class="field"><span>Message pour les joueurs</span><textarea id="admsg" rows="4" maxlength="280"></textarea></label>
+        <button class="ghost" id="adgen" type="button">Écrire le message automatiquement</button>
+        <p class="note">Ce message s'affiche en haut de l'onglet Cagnotte, pour tous les joueurs, avec les dates.</p>
+        <p class="err" id="aderr" role="alert"></p>
+        <p class="ok" id="adok" aria-live="polite"></p>
+        <button class="cta alt" type="submit">Publier</button>
+        <button class="ghost" id="adclear" type="button" style="margin-top:10px">Retirer le message</button>
+      </form>
+      <div class="card">
+        <h2 id="adwint"></h2>
+        <ul class="hist" id="adwin"></ul>
+        <p class="note">Tu envoies les prix toi-même depuis ton Mobile Money, puis tu appuies sur « Marquer payé ». Dans la démo, les autres joueurs sont fictifs et n'ont pas de numéro.</p>
+      </div>
+    </section>
+
+    <!-- Infos -->
+    <section id="v-info" hidden>
+      <div class="doc">
+        <h2 class="sec" data-i18n="infoAbout"></h2>
+        <p data-i18n="infoAboutP"></p>
+        <h3 data-i18n="infoRules"></h3>
+        <p data-i18n="infoRulesP"></p>
+        <h3 data-i18n="infoPriv"></h3>
+        <p data-i18n="infoPrivP"></p>
+        <h3 data-i18n="infoContact"></h3>
+        <p dir="ltr">contact@africachallenge.example</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav" data-i18n-aria="navAria">
+    <button data-go="home" aria-current="page"><span class="i" aria-hidden="true">🏠</span><span data-i18n="navHome"></span></button>
+    <button data-go="rank"><span class="i" aria-hidden="true">🏆</span><span data-i18n="navRank"></span></button>
+    <button data-go="pool"><span class="i" aria-hidden="true">💰</span><span data-i18n="navPool"></span></button>
+    <button data-go="profile"><span class="i" aria-hidden="true">👤</span><span data-i18n="navProfile"></span></button>
+    <button data-go="admin" id="navadmin" hidden><span class="i" aria-hidden="true">🛠️</span><span>Admin</span></button>
+  </nav>
+</div>
+
+<div class="ov" id="adov" role="dialog" aria-modal="true" hidden>
+  <div class="box">
+    <small data-i18n="adVid"></small>
+    <p id="adtxt"></p>
+    <button class="cta alt" id="adclaim" data-i18n="adClaim" hidden></button>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const LOGIN_ON = true; // mettre true pour réactiver la connexion
+const WELCOME_ON = true; // mettre true pour réactiver l'écran de bienvenue (langue, pseudo, pays)
+const S = {pts:0, total:0, streak:0, earned:0, again:null, games:0, best:0, name:null, continent:'africa', country:'CI', phone:'', payout:'om', view:LOGIN_ON ? 'auth' : (WELCOME_ON ? 'welcome' : 'home'), onboarded:!WELCOME_ON, authed:!LOGIN_ON, email:'', refCode:genCode(), refCount:0, referredBy:''};
+const ACCOUNTS = {};
+S.isAdmin = false;
+function genCode(){
+  const ch = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c = 'AC-';
+  for(let i = 0; i < 5; i++) c += ch[Math.floor(Math.random() * ch.length)];
+  return c;
+}
+const REF_POINTS = 10;
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Langues ---------- */
+const LANGS = [['fr','Français'],['en','English'],['es','Español'],['ar','العربية']];
+const NUMLOC = {fr:'fr-FR', en:'en-US', es:'es-ES', ar:'ar-u-nu-latn'};
+let lang = 'fr';
+const ordEn = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({1:'st',2:'nd',3:'rd'}[n % 10] || 'th'));
+
+const T = {
+fr:{
+ heroTitle:'Question du jour', streak:v=>`🔥 ${v.n} jour${v.n>1?'s':''}`, heroGood:'Bonne réponse ! +15 points', heroBad:'Raté. La bonne réponse : {a}', countdown:'Prochaine question dans {t}',
+ pts:'pts', langAria:'Langue', adLabel:'Publicité', adSlot:'Emplacement Google AdSense (démonstration)',
+ poolBanner:'Cagnotte du mois', poolBannerDesc:'Les 5 meilleurs se partagent des prix en FCFA', choose:'Choisis ton défi',
+ tFoot:'Défi Football', tFootD:'Devine le joueur ou le club, réponds aux questions', tBrain:'Quiz Intelligence', tBrainD:'Culture générale, logique et devinettes',
+ tDaily:'Défi Quotidien', tDailyD:'Mémoire et rapidité', demoNote:'Version de démonstration. Le classement est fictif et les publicités sont simulées.',
+ quit:'Quitter', qCount:'Question {i} sur {n}', clueBtn:'Indice suivant (−3 points)', qGood:'Bonne réponse ! +{p} points', qTime:'Temps écoulé.', qWrong:'Raté.', qAnswer:'Réponse : {a}', qNext:'Question suivante', qSee:'Voir mon score',
+ dailyTitle:'Défi Quotidien', memT:'Mémoire', memD:'Retrouve les 6 paires en un minimum de coups', speedT:'Rapidité', speedD:'15 secondes : touche les ballons, évite les cartons rouges',
+ moves:'Coups', memHelp:'Touche deux cartes pour les retourner.', timeLbl:'Temps : {n} s', scoreLbl:'Score : {n}', speedHelp:'Ballon : +2 points. Carton rouge : −3 points.',
+ cardHid:'Carte cachée {i}', card:'Carte {e}', redCard:'Carton rouge, à éviter', ball:'Ballon',
+ resFoot:'Défi Football terminé', resBrain:'Quiz Intelligence terminé', resMem:'Mémoire réussie', resSpeed:'Rapidité terminée',
+ dCorrect:'Bonnes réponses : {ok} sur {n}', dMem:'Coups : {m}, temps : {s} s', dSpeed:'Ballons touchés : {h}, cartons rouges : {m}',
+ gained:'+{n} points', dbl:'Doubler mes points avec une pub vidéo', share:'Défier mes amis sur WhatsApp', again:'Rejouer', home:"Retour à l'accueil",
+ shareText:"J'ai {n} points sur AFRICA CHALLENGE ! Tu peux faire mieux ? ⚽🧠",
+ adVid:'Publicité vidéo (simulation)', adEnds:'Ta pub se termine dans {n} s', adDone:'Pub terminée !', adClaim:'Récupérer mes points',
+ rankTitle:'Classement du mois', rankFoot:'Les autres joueurs sont fictifs dans cette démonstration.', fcfa:'{n} FCFA',
+ navAria:'Navigation principale', navHome:'Accueil', navRank:'Classement', navPool:'Cagnotte', navProfile:'Profil',
+ poolTitle:'Cagnotte du mois', poolSmall:'Une part des revenus publicitaires du mois, partagée entre les 5 meilleurs joueurs. Montants de démonstration.',
+ days:'Fin dans {n} jours', lastDay:'Dernier jour du mois !', yourPlace:'Ta place', myRank:v=>`Tu es ${v.r}${v.r===1?'er':'e'} avec ${v.p} points.`,
+ topTen:'Tu es dans le top 5 : tu gagnerais {n} FCFA si le mois se terminait maintenant.', needPts:'Il te manque {n} points pour entrer dans le top 5.',
+ prizesT:'Les prix', p1:'1er', p2:'2e', p3:'3e', p4:'4e', p5:'5e', recvT:'Recevoir mon prix', recvIn:'Recevoir en',
+ phoneSet:'Numéro de versement : {p}', phoneNone:"Ajoute ton numéro dans l'onglet Profil pour recevoir ton prix.", needPhone:"Ajoute ton numéro dans l'onglet Profil.",
+ savedMsg:'Enregistré : {o} au {p}.', save:'Enregistrer', demoAdd:'Ajouter 500 points (test démo)', poolNote:"Démonstration : aucun argent réel n'est versé.", payCredit:'Crédit {o}',
+ player:'Joueur', lv0:'Débutant', lv1:'Challenger', lv2:'Champion', lv3:'Légende',
+ stTotal:'Points gagnés', stStreak:'Jours de série', stGames:'Parties jouées', stBest:'Meilleur score',
+ myProf:'Mon profil', nick:'Pseudo', continentL:'Continent', countryL:'Pays', phoneL:'Numéro de téléphone (pour recevoir tes prix)',
+ errNick:"Choisis un pseudo d'au moins 2 caractères.", errChars:'Le numéro ne doit contenir que des chiffres.', errPhone:'Entre un numéro de téléphone valide.', profSaved:'Profil enregistré.',
+ about:'À propos et confidentialité', infoAbout:'À propos',
+ infoAboutP:"AFRICA CHALLENGE réunit des jeux courts de football, de culture générale et de logique. Chaque jour, une nouvelle question et de nouveaux défis t'attendent.",
+ infoRules:'Règlement de la cagnotte',
+ infoRulesP:"Jouer est gratuit. Chaque mois, une partie des revenus publicitaires du site forme la cagnotte, partagée entre les 5 meilleurs joueurs du classement. Les prix sont versés à la fin du mois en Mobile Money ou en crédit communication. Un seul compte par personne : toute triche entraîne l'exclusion.",
+ infoPriv:'Confidentialité et publicité',
+ infoPrivP:"Le site affiche des publicités fournies par Google AdSense. Ces publicités peuvent utiliser des cookies pour afficher des annonces adaptées. Tu peux gérer tes préférences publicitaires dans les paramètres de ton compte Google.",
+ authTitle:'Connecte-toi pour jouer', authSub:'Gagne des points et vise la cagnotte du mois.', authLogin:'Connexion', authSignup:'Inscription', authEmail:'Adresse e-mail', authPass:'Mot de passe', authTerms:"J'accepte la politique de confidentialité et l'affichage de publicités.", authLoginBtn:'Se connecter', authCreateBtn:'Créer mon compte', authOr:'ou', authGoogle:'Continuer avec Google (démo)', authNote:"Démonstration : les comptes sont gardés seulement jusqu'à la fermeture de la page.", authErrMail:'Entre une adresse e-mail valide.', authErrPass:'Le mot de passe doit contenir au moins 6 caractères.', authErrTerms:'Accepte la politique de confidentialité pour continuer.', authErrExists:'Un compte existe déjà avec cet e-mail. Connecte-toi.', authBad:'E-mail ou mot de passe incorrect.', logout:'Se déconnecter',
+ refTitle:'Parraine tes amis', refDesc:'Pour chaque ami parrainé, tu gagnes 10 points.', refYourLink:'Ton lien de parrainage', refCopy:'Copier le lien', refCopied:'Lien copié.', refManual:'Appuie longuement sur le lien pour le copier.', refCount:'Amis parrainés', refEarned:'Points de parrainage', refDemo:'Simuler un parrainage (démo)', refCodeL:'Code de parrainage (facultatif)', refBad:"Ce code de parrainage n'est pas valide.", refOwn:'Tu ne peux pas utiliser ton propre code.',
+ poolMsgTitle:'Message du créateur', poolDates:'Du {s} au {e}', poolStarts:'Commence le {d}', poolEnded:'Cagnotte terminée',
+ welTitle:'Bienvenue sur AFRICA CHALLENGE', welSub:'Quelques infos pour commencer à jouer.', welLang:'Ta langue', welStart:'Commencer', welNote:"Tu pourras tout modifier plus tard dans l'onglet Profil.",
+ infoContact:'Contact', cont_africa:'Afrique', cont_europe:'Europe', cont_america:'Amérique', cont_asia:'Asie', cont_oceania:'Océanie'
+},
+en:{
+ heroTitle:'Question of the day', streak:v=>`🔥 ${v.n} day${v.n>1?'s':''}`, heroGood:'Correct! +15 points', heroBad:'Wrong. The right answer: {a}', countdown:'Next question in {t}',
+ pts:'pts', langAria:'Language', adLabel:'Advertisement', adSlot:'Google AdSense placement (demo)',
+ poolBanner:'Monthly prize pool', poolBannerDesc:'The top 5 players share prizes in FCFA', choose:'Choose your challenge',
+ tFoot:'Football Challenge', tFootD:'Guess the player or the club, answer questions', tBrain:'Brain Quiz', tBrainD:'General knowledge, logic and riddles',
+ tDaily:'Daily Challenge', tDailyD:'Memory and speed', demoNote:'Demo version. The leaderboard is fictional and the ads are simulated.',
+ quit:'Quit', qCount:'Question {i} of {n}', clueBtn:'Next clue (−3 points)', qGood:'Correct! +{p} points', qTime:'Time is up.', qWrong:'Wrong.', qAnswer:'Answer: {a}', qNext:'Next question', qSee:'See my score',
+ dailyTitle:'Daily Challenge', memT:'Memory', memD:'Find the 6 pairs in as few moves as possible', speedT:'Speed', speedD:'15 seconds: tap the balls, avoid the red cards',
+ moves:'Moves', memHelp:'Tap two cards to flip them.', timeLbl:'Time: {n} s', scoreLbl:'Score: {n}', speedHelp:'Ball: +2 points. Red card: −3 points.',
+ cardHid:'Hidden card {i}', card:'Card {e}', redCard:'Red card, avoid it', ball:'Ball',
+ resFoot:'Football Challenge complete', resBrain:'Brain Quiz complete', resMem:'Memory complete', resSpeed:'Speed complete',
+ dCorrect:'Correct answers: {ok} of {n}', dMem:'Moves: {m}, time: {s} s', dSpeed:'Balls hit: {h}, red cards: {m}',
+ gained:'+{n} points', dbl:'Double my points with a video ad', share:'Challenge my friends on WhatsApp', again:'Play again', home:'Back to home',
+ shareText:'I have {n} points on AFRICA CHALLENGE! Can you beat me? ⚽🧠',
+ adVid:'Video ad (simulation)', adEnds:'Your ad ends in {n} s', adDone:'Ad finished!', adClaim:'Claim my points',
+ rankTitle:'Monthly leaderboard', rankFoot:'The other players are fictional in this demo.', fcfa:'{n} FCFA',
+ navAria:'Main navigation', navHome:'Home', navRank:'Ranking', navPool:'Prize pool', navProfile:'Profile',
+ poolTitle:'Monthly prize pool', poolSmall:"A share of the month's ad revenue, split among the top 5 players. Demo amounts.",
+ days:'{n} days left', lastDay:'Last day of the month!', yourPlace:'Your rank', myRank:v=>`You are ${ordEn(v.r)} with ${v.p} points.`,
+ topTen:'You are in the top 5: you would win {n} FCFA if the month ended now.', needPts:'You need {n} more points to enter the top 5.',
+ prizesT:'Prizes', p1:'1st', p2:'2nd', p3:'3rd', p4:'4th', p5:'5th', recvT:'Receive my prize', recvIn:'Receive as',
+ phoneSet:'Payout number: {p}', phoneNone:'Add your phone number in the Profile tab to receive your prize.', needPhone:'Add your phone number in the Profile tab.',
+ savedMsg:'Saved: {o} to {p}.', save:'Save', demoAdd:'Add 500 points (demo test)', poolNote:'Demo: no real money is paid.', payCredit:'{o} airtime',
+ player:'Player', lv0:'Beginner', lv1:'Challenger', lv2:'Champion', lv3:'Legend',
+ stTotal:'Points earned', stStreak:'Day streak', stGames:'Games played', stBest:'Best score',
+ myProf:'My profile', nick:'Nickname', continentL:'Continent', countryL:'Country', phoneL:'Phone number (to receive your prizes)',
+ errNick:'Choose a nickname of at least 2 characters.', errChars:'The number must contain digits only.', errPhone:'Enter a valid phone number.', profSaved:'Profile saved.',
+ about:'About and privacy', infoAbout:'About',
+ infoAboutP:'AFRICA CHALLENGE brings together short games of football, general knowledge and logic. Every day, a new question and new challenges are waiting for you.',
+ infoRules:'Prize pool rules',
+ infoRulesP:"Playing is free. Each month, a share of the site's ad revenue forms the prize pool, split among the top 5 players of the leaderboard. Prizes are paid at the end of the month by Mobile Money or airtime. One account per person: any cheating leads to exclusion.",
+ infoPriv:'Privacy and advertising',
+ infoPrivP:'The site displays ads provided by Google AdSense. These ads may use cookies to show relevant ads. You can manage your ad preferences in your Google account settings.',
+ authTitle:'Log in to play', authSub:'Earn points and aim for the monthly prize pool.', authLogin:'Log in', authSignup:'Sign up', authEmail:'Email address', authPass:'Password', authTerms:'I accept the privacy policy and the display of ads.', authLoginBtn:'Log in', authCreateBtn:'Create my account', authOr:'or', authGoogle:'Continue with Google (demo)', authNote:'Demo: accounts are kept only until the page is closed.', authErrMail:'Enter a valid email address.', authErrPass:'The password must be at least 6 characters long.', authErrTerms:'Accept the privacy policy to continue.', authErrExists:'An account already exists with this email. Log in.', authBad:'Incorrect email or password.', logout:'Log out',
+ refTitle:'Refer your friends', refDesc:'For every friend you refer, you earn 10 points.', refYourLink:'Your referral link', refCopy:'Copy link', refCopied:'Link copied.', refManual:'Long-press the link to copy it.', refCount:'Friends referred', refEarned:'Referral points', refDemo:'Simulate a referral (demo)', refCodeL:'Referral code (optional)', refBad:'This referral code is not valid.', refOwn:'You cannot use your own code.',
+ poolMsgTitle:'Message from the creator', poolDates:'From {s} to {e}', poolStarts:'Starts on {d}', poolEnded:'Prize pool ended',
+ welTitle:'Welcome to AFRICA CHALLENGE', welSub:'A few details to start playing.', welLang:'Your language', welStart:'Start', welNote:'You can change everything later in the Profile tab.',
+ infoContact:'Contact', cont_africa:'Africa', cont_europe:'Europe', cont_america:'Americas', cont_asia:'Asia', cont_oceania:'Oceania'
+},
+es:{
+ heroTitle:'Pregunta del día', streak:v=>`🔥 ${v.n} día${v.n>1?'s':''}`, heroGood:'¡Correcto! +15 puntos', heroBad:'Fallaste. La respuesta correcta: {a}', countdown:'Próxima pregunta en {t}',
+ pts:'pts', langAria:'Idioma', adLabel:'Publicidad', adSlot:'Espacio de Google AdSense (demostración)',
+ poolBanner:'Bote del mes', poolBannerDesc:'Los 5 mejores se reparten premios en FCFA', choose:'Elige tu reto',
+ tFoot:'Reto de Fútbol', tFootD:'Adivina el jugador o el club, responde preguntas', tBrain:'Quiz de Inteligencia', tBrainD:'Cultura general, lógica y adivinanzas',
+ tDaily:'Reto Diario', tDailyD:'Memoria y rapidez', demoNote:'Versión de demostración. La clasificación es ficticia y los anuncios son simulados.',
+ quit:'Salir', qCount:'Pregunta {i} de {n}', clueBtn:'Siguiente pista (−3 puntos)', qGood:'¡Correcto! +{p} puntos', qTime:'Se acabó el tiempo.', qWrong:'Fallaste.', qAnswer:'Respuesta: {a}', qNext:'Siguiente pregunta', qSee:'Ver mi puntuación',
+ dailyTitle:'Reto Diario', memT:'Memoria', memD:'Encuentra las 6 parejas con el mínimo de movimientos', speedT:'Rapidez', speedD:'15 segundos: toca los balones, evita las tarjetas rojas',
+ moves:'Movimientos', memHelp:'Toca dos cartas para darles la vuelta.', timeLbl:'Tiempo: {n} s', scoreLbl:'Puntos: {n}', speedHelp:'Balón: +2 puntos. Tarjeta roja: −3 puntos.',
+ cardHid:'Carta oculta {i}', card:'Carta {e}', redCard:'Tarjeta roja, evítala', ball:'Balón',
+ resFoot:'Reto de Fútbol terminado', resBrain:'Quiz de Inteligencia terminado', resMem:'Memoria completada', resSpeed:'Rapidez terminada',
+ dCorrect:'Respuestas correctas: {ok} de {n}', dMem:'Movimientos: {m}, tiempo: {s} s', dSpeed:'Balones tocados: {h}, tarjetas rojas: {m}',
+ gained:'+{n} puntos', dbl:'Duplicar mis puntos con un anuncio en vídeo', share:'Retar a mis amigos por WhatsApp', again:'Jugar otra vez', home:'Volver al inicio',
+ shareText:'¡Tengo {n} puntos en AFRICA CHALLENGE! ¿Puedes superarme? ⚽🧠',
+ adVid:'Anuncio en vídeo (simulación)', adEnds:'Tu anuncio termina en {n} s', adDone:'¡Anuncio terminado!', adClaim:'Recoger mis puntos',
+ rankTitle:'Clasificación del mes', rankFoot:'Los demás jugadores son ficticios en esta demostración.', fcfa:'{n} FCFA',
+ navAria:'Navegación principal', navHome:'Inicio', navRank:'Ranking', navPool:'Bote', navProfile:'Perfil',
+ poolTitle:'Bote del mes', poolSmall:'Una parte de los ingresos publicitarios del mes, repartida entre los 5 mejores jugadores. Importes de demostración.',
+ days:'Faltan {n} días', lastDay:'¡Último día del mes!', yourPlace:'Tu posición', myRank:v=>`Estás en el puesto ${v.r} con ${v.p} puntos.`,
+ topTen:'Estás en el top 5: ganarías {n} FCFA si el mes terminara ahora.', needPts:'Te faltan {n} puntos para entrar en el top 5.',
+ prizesT:'Premios', p1:'1.º', p2:'2.º', p3:'3.º', p4:'4.º', p5:'5.º', recvT:'Recibir mi premio', recvIn:'Recibir en',
+ phoneSet:'Número de pago: {p}', phoneNone:'Añade tu número en la pestaña Perfil para recibir tu premio.', needPhone:'Añade tu número en la pestaña Perfil.',
+ savedMsg:'Guardado: {o} al {p}.', save:'Guardar', demoAdd:'Añadir 500 puntos (prueba demo)', poolNote:'Demostración: no se paga dinero real.', payCredit:'Saldo {o}',
+ player:'Jugador', lv0:'Principiante', lv1:'Aspirante', lv2:'Campeón', lv3:'Leyenda',
+ stTotal:'Puntos ganados', stStreak:'Días de racha', stGames:'Partidas jugadas', stBest:'Mejor puntuación',
+ myProf:'Mi perfil', nick:'Apodo', continentL:'Continente', countryL:'País', phoneL:'Número de teléfono (para recibir tus premios)',
+ errNick:'Elige un apodo de al menos 2 caracteres.', errChars:'El número solo debe contener cifras.', errPhone:'Introduce un número de teléfono válido.', profSaved:'Perfil guardado.',
+ about:'Acerca de y privacidad', infoAbout:'Acerca de',
+ infoAboutP:'AFRICA CHALLENGE reúne juegos cortos de fútbol, cultura general y lógica. Cada día te esperan una nueva pregunta y nuevos retos.',
+ infoRules:'Reglas del bote',
+ infoRulesP:'Jugar es gratis. Cada mes, una parte de los ingresos publicitarios del sitio forma el bote, repartido entre los 5 mejores jugadores de la clasificación. Los premios se pagan a final de mes por Mobile Money o saldo telefónico. Una sola cuenta por persona: cualquier trampa conlleva la exclusión.',
+ infoPriv:'Privacidad y publicidad',
+ infoPrivP:'El sitio muestra anuncios de Google AdSense. Estos anuncios pueden usar cookies para mostrar anuncios adaptados. Puedes gestionar tus preferencias publicitarias en los ajustes de tu cuenta de Google.',
+ authTitle:'Inicia sesión para jugar', authSub:'Gana puntos y aspira al bote del mes.', authLogin:'Iniciar sesión', authSignup:'Registrarse', authEmail:'Correo electrónico', authPass:'Contraseña', authTerms:'Acepto la política de privacidad y la visualización de anuncios.', authLoginBtn:'Iniciar sesión', authCreateBtn:'Crear mi cuenta', authOr:'o', authGoogle:'Continuar con Google (demo)', authNote:'Demostración: las cuentas solo se conservan hasta cerrar la página.', authErrMail:'Introduce un correo electrónico válido.', authErrPass:'La contraseña debe tener al menos 6 caracteres.', authErrTerms:'Acepta la política de privacidad para continuar.', authErrExists:'Ya existe una cuenta con este correo. Inicia sesión.', authBad:'Correo o contraseña incorrectos.', logout:'Cerrar sesión',
+ refTitle:'Invita a tus amigos', refDesc:'Por cada amigo que invites, ganas 10 puntos.', refYourLink:'Tu enlace de invitación', refCopy:'Copiar enlace', refCopied:'Enlace copiado.', refManual:'Mantén pulsado el enlace para copiarlo.', refCount:'Amigos invitados', refEarned:'Puntos de invitación', refDemo:'Simular una invitación (demo)', refCodeL:'Código de invitación (opcional)', refBad:'Este código de invitación no es válido.', refOwn:'No puedes usar tu propio código.',
+ poolMsgTitle:'Mensaje del creador', poolDates:'Del {s} al {e}', poolStarts:'Empieza el {d}', poolEnded:'Bote terminado',
+ welTitle:'Bienvenido a AFRICA CHALLENGE', welSub:'Unos datos para empezar a jugar.', welLang:'Tu idioma', welStart:'Empezar', welNote:'Podrás cambiarlo todo más tarde en la pestaña Perfil.',
+ infoContact:'Contacto', cont_africa:'África', cont_europe:'Europa', cont_america:'América', cont_asia:'Asia', cont_oceania:'Oceanía'
+},
+ar:{
+ heroTitle:'سؤال اليوم', streak:v=>`🔥 ${v.n} يوم`, heroGood:'إجابة صحيحة! +15 نقطة', heroBad:'خطأ. الإجابة الصحيحة: {a}', countdown:'السؤال التالي بعد {t}',
+ pts:'نقطة', langAria:'اللغة', adLabel:'إعلان', adSlot:'مساحة إعلان Google AdSense (عرض تجريبي)',
+ poolBanner:'جائزة الشهر', poolBannerDesc:'أفضل 5 لاعبين يتقاسمون جوائز بالفرنك الأفريقي', choose:'اختر تحدّيك',
+ tFoot:'تحدي كرة القدم', tFootD:'خمّن اللاعب أو النادي وأجب عن الأسئلة', tBrain:'اختبار الذكاء', tBrainD:'ثقافة عامة ومنطق وألغاز',
+ tDaily:'التحدي اليومي', tDailyD:'الذاكرة والسرعة', demoNote:'نسخة تجريبية. الترتيب وهمي والإعلانات محاكاة.',
+ quit:'خروج', qCount:'السؤال {i} من {n}', clueBtn:'التلميح التالي (−3 نقاط)', qGood:'إجابة صحيحة! +{p} نقطة', qTime:'انتهى الوقت.', qWrong:'خطأ.', qAnswer:'الإجابة: {a}', qNext:'السؤال التالي', qSee:'عرض نتيجتي',
+ dailyTitle:'التحدي اليومي', memT:'الذاكرة', memD:'اعثر على الأزواج الستة بأقل عدد من الحركات', speedT:'السرعة', speedD:'15 ثانية: المس الكرات وتجنّب البطاقات الحمراء',
+ moves:'الحركات', memHelp:'المس بطاقتين لقلبهما.', timeLbl:'الوقت: {n} ث', scoreLbl:'النقاط: {n}', speedHelp:'كرة: +2 نقطة. بطاقة حمراء: −3 نقاط.',
+ cardHid:'بطاقة مخفية {i}', card:'بطاقة {e}', redCard:'بطاقة حمراء، تجنّبها', ball:'كرة',
+ resFoot:'انتهى تحدي كرة القدم', resBrain:'انتهى اختبار الذكاء', resMem:'اكتملت لعبة الذاكرة', resSpeed:'انتهى تحدي السرعة',
+ dCorrect:'الإجابات الصحيحة: {ok} من {n}', dMem:'الحركات: {m}، الوقت: {s} ث', dSpeed:'الكرات: {h}، البطاقات الحمراء: {m}',
+ gained:'+{n} نقطة', dbl:'ضاعف نقاطي بإعلان فيديو', share:'تحدَّ أصدقائي على واتساب', again:'العب مجدداً', home:'العودة إلى الرئيسية',
+ shareText:'حصلت على {n} نقطة في AFRICA CHALLENGE! هل تستطيع التفوق عليّ؟ ⚽🧠',
+ adVid:'إعلان فيديو (محاكاة)', adEnds:'ينتهي إعلانك خلال {n} ث', adDone:'انتهى الإعلان!', adClaim:'احصل على نقاطي',
+ rankTitle:'ترتيب الشهر', rankFoot:'اللاعبون الآخرون وهميون في هذه النسخة التجريبية.', fcfa:'{n} FCFA',
+ navAria:'التنقل الرئيسي', navHome:'الرئيسية', navRank:'الترتيب', navPool:'الجائزة', navProfile:'الملف',
+ poolTitle:'جائزة الشهر', poolSmall:'جزء من عائدات الإعلانات خلال الشهر، يتقاسمه أفضل 5 لاعبين. مبالغ تجريبية.',
+ days:'ينتهي بعد {n} يوماً', lastDay:'آخر يوم في الشهر!', yourPlace:'مرتبتك', myRank:v=>`ترتيبك ${v.r} برصيد ${v.p} نقطة.`,
+ topTen:'أنت ضمن أفضل 5: ستربح {n} FCFA لو انتهى الشهر الآن.', needPts:'ينقصك {n} نقطة لدخول قائمة أفضل 5.',
+ prizesT:'الجوائز', p1:'الأول', p2:'الثاني', p3:'الثالث', p4:'الرابع', p5:'الخامس', recvT:'استلام جائزتي', recvIn:'الاستلام عبر',
+ phoneSet:'رقم الاستلام: {p}', phoneNone:'أضف رقم هاتفك في تبويب الملف لاستلام جائزتك.', needPhone:'أضف رقم هاتفك في تبويب الملف.',
+ savedMsg:'تم الحفظ: {o} على الرقم {p}.', save:'حفظ', demoAdd:'أضف 500 نقطة (اختبار تجريبي)', poolNote:'نسخة تجريبية: لا يُدفع أي مال حقيقي.', payCredit:'رصيد {o}',
+ player:'لاعب', lv0:'مبتدئ', lv1:'متحدٍّ', lv2:'بطل', lv3:'أسطورة',
+ stTotal:'النقاط المكتسبة', stStreak:'أيام متتالية', stGames:'مباريات ملعوبة', stBest:'أفضل نتيجة',
+ myProf:'ملفي الشخصي', nick:'الاسم المستعار', continentL:'القارة', countryL:'الدولة', phoneL:'رقم الهاتف (لاستلام جوائزك)',
+ errNick:'اختر اسماً مستعاراً من حرفين على الأقل.', errChars:'يجب أن يحتوي الرقم على أرقام فقط.', errPhone:'أدخل رقم هاتف صالحاً.', profSaved:'تم حفظ الملف الشخصي.',
+ about:'حول الموقع والخصوصية', infoAbout:'حول الموقع',
+ infoAboutP:'يجمع AFRICA CHALLENGE ألعاباً قصيرة في كرة القدم والثقافة العامة والمنطق. كل يوم ينتظرك سؤال جديد وتحديات جديدة.',
+ infoRules:'قواعد جائزة الشهر',
+ infoRulesP:'اللعب مجاني. كل شهر يشكّل جزء من عائدات إعلانات الموقع جائزة الشهر، ويتقاسمها أفضل 5 لاعبين في الترتيب. تُدفع الجوائز في نهاية الشهر عبر الدفع عبر الهاتف أو رصيد الاتصال. حساب واحد لكل شخص: أي غش يؤدي إلى الاستبعاد.',
+ infoPriv:'الخصوصية والإعلانات',
+ infoPrivP:'يعرض الموقع إعلانات من Google AdSense. قد تستخدم هذه الإعلانات ملفات تعريف الارتباط لعرض إعلانات مناسبة. يمكنك إدارة تفضيلات الإعلانات من إعدادات حساب Google.',
+ authTitle:'سجّل الدخول للعب', authSub:'اجمع النقاط وتنافس على جائزة الشهر.', authLogin:'تسجيل الدخول', authSignup:'إنشاء حساب', authEmail:'البريد الإلكتروني', authPass:'كلمة المرور', authTerms:'أوافق على سياسة الخصوصية وعرض الإعلانات.', authLoginBtn:'تسجيل الدخول', authCreateBtn:'إنشاء حسابي', authOr:'أو', authGoogle:'المتابعة عبر Google (تجريبي)', authNote:'نسخة تجريبية: تُحفظ الحسابات فقط حتى إغلاق الصفحة.', authErrMail:'أدخل بريداً إلكترونياً صالحاً.', authErrPass:'يجب ألا تقل كلمة المرور عن 6 أحرف.', authErrTerms:'وافق على سياسة الخصوصية للمتابعة.', authErrExists:'يوجد حساب بهذا البريد بالفعل. سجّل الدخول.', authBad:'البريد الإلكتروني أو كلمة المرور غير صحيحة.', logout:'تسجيل الخروج',
+ refTitle:'ادعُ أصدقاءك', refDesc:'عن كل صديق تدعوه تربح 10 نقاط.', refYourLink:'رابط الدعوة الخاص بك', refCopy:'نسخ الرابط', refCopied:'تم نسخ الرابط.', refManual:'اضغط مطولاً على الرابط لنسخه.', refCount:'الأصدقاء المدعوون', refEarned:'نقاط الدعوة', refDemo:'محاكاة دعوة (تجريبي)', refCodeL:'رمز الدعوة (اختياري)', refBad:'رمز الدعوة هذا غير صالح.', refOwn:'لا يمكنك استخدام رمزك الخاص.',
+ poolMsgTitle:'رسالة من المنشئ', poolDates:'من {s} إلى {e}', poolStarts:'تبدأ في {d}', poolEnded:'انتهت الجائزة',
+ welTitle:'مرحباً بك في AFRICA CHALLENGE', welSub:'بعض المعلومات لتبدأ اللعب.', welLang:'لغتك', welStart:'ابدأ', welNote:'يمكنك تغيير كل شيء لاحقاً من تبويب الملف.',
+ infoContact:'اتصل بنا', cont_africa:'أفريقيا', cont_europe:'أوروبا', cont_america:'الأمريكتان', cont_asia:'آسيا', cont_oceania:'أوقيانوسيا'
+}};
+
+function t(k, v){
+  let x = T[lang][k];
+  if(x === undefined) x = T.fr[k];
+  if(typeof x === 'function') return x(v || {});
+  x = String(x);
+  if(v) for(const n in v) x = x.split('{' + n + '}').join(v[n]);
+  return x;
+}
+const fmt = n => n.toLocaleString(NUMLOC[lang]);
+
+/* ---------- Utilitaires ---------- */
+const timers = new Set();
+function later(fn, ms){ const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; }
+function every(fn, ms){ const id = setInterval(fn, ms); timers.add(id); return id; }
+function clearTimers(){ timers.forEach(id => { clearTimeout(id); clearInterval(id); }); timers.clear(); }
+function shuffle(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function addPts(n){ S.pts += n; if(n > 0) S.total += n; $('#pts').textContent = S.pts; }
+const dispName = () => S.name || t('player');
+const flag = c => String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0)));
+
+const VIEWS = ['auth','welcome','admin','home','quiz','daily','memory','speed','result','rank','pool','profile','info'];
+function navOf(v){ return v === 'admin' ? 'admin' : v === 'rank' ? 'rank' : v === 'pool' ? 'pool' : (v === 'profile' || v === 'info') ? 'profile' : 'home'; }
+function show(v){
+  if(v === 'admin' && !S.isAdmin) v = 'home';
+  if(!S.authed) v = 'auth'; else if(!S.onboarded) v = 'welcome';
+  clearTimers();
+  S.view = v;
+  const app = document.querySelector('.app');
+  app.classList.toggle('locked', !(S.authed && S.onboarded));
+  app.classList.toggle('at-welcome', v === 'welcome');
+  VIEWS.forEach(x => { $('#v-' + x).hidden = (x !== v); });
+  document.querySelectorAll('.nav button').forEach(b => b.setAttribute('aria-current', b.dataset.go === navOf(v) ? 'page' : 'false'));
+  if(v === 'rank') renderRank();
+  if(v === 'pool') renderPool();
+  if(v === 'admin') renderAdmin();
+  if(v === 'profile') renderProfile();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Questions (4 langues) ---------- */
+const FOOT = [
+ {a:0, o:["Didier Drogba","Yaya Touré","Salomon Kalou","Gervinho"],
+  fr:{q:"Qui suis-je ?", c:["Je suis un attaquant né à Abidjan.","J'ai joué à l'Olympique de Marseille.","J'ai marqué en finale de la Ligue des champions 2012 avec Chelsea."]},
+  en:{q:"Who am I?", c:["I am a striker born in Abidjan.","I played for Olympique de Marseille.","I scored in the 2012 Champions League final with Chelsea."]},
+  es:{q:"¿Quién soy?", c:["Soy un delantero nacido en Abiyán.","Jugué en el Olympique de Marsella.","Marqué en la final de la Liga de Campeones de 2012 con el Chelsea."]},
+  ar:{q:"من أنا؟", c:["أنا مهاجم وُلدت في أبيدجان.","لعبت في أولمبيك مارسيليا.","سجلت في نهائي دوري أبطال أوروبا 2012 مع تشيلسي."], o:["ديدييه دروغبا","يايا توري","سالومون كالو","جيرفينيو"]}},
+ {a:0, o:["Sadio Mané","Kalidou Koulibaly","Ismaïla Sarr","Idrissa Gueye"],
+  fr:{q:"Qui suis-je ?", c:["Je suis un attaquant sénégalais.","J'ai joué à Southampton puis à Liverpool.","J'ai gagné la CAN 2021 avec le Sénégal."]},
+  en:{q:"Who am I?", c:["I am a Senegalese striker.","I played for Southampton, then Liverpool.","I won the 2021 Africa Cup of Nations with Senegal."]},
+  es:{q:"¿Quién soy?", c:["Soy un delantero senegalés.","Jugué en el Southampton y luego en el Liverpool.","Gané la Copa Africana de Naciones 2021 con Senegal."]},
+  ar:{q:"من أنا؟", c:["أنا مهاجم سنغالي.","لعبت في ساوثهامبتون ثم ليفربول.","فزت بكأس الأمم الأفريقية 2021 مع السنغال."], o:["ساديو ماني","كاليدو كوليبالي","إسماعيلا سار","إدريسا غي"]}},
+ {a:0, o:["Samuel Eto'o","Roger Milla","Vincent Aboubakar","André Onana"],
+  fr:{q:"Qui suis-je ?", c:["Je suis un attaquant camerounais.","J'ai joué à Barcelone et à l'Inter Milan.","J'ai gagné la Ligue des champions avec ces deux clubs."]},
+  en:{q:"Who am I?", c:["I am a Cameroonian striker.","I played for Barcelona and Inter Milan.","I won the Champions League with both clubs."]},
+  es:{q:"¿Quién soy?", c:["Soy un delantero camerunés.","Jugué en el Barcelona y en el Inter de Milán.","Gané la Liga de Campeones con los dos clubes."]},
+  ar:{q:"من أنا؟", c:["أنا مهاجم كاميروني.","لعبت في برشلونة وإنتر ميلان.","فزت بدوري أبطال أوروبا مع الناديين."], o:["صامويل إيتو","روجيه ميلا","فنسان أبو بكر","أندريه أونانا"]}},
+ {a:0, o:["Mohamed Salah","Mohamed Elneny","Trezeguet","Achraf Hakimi"],
+  fr:{q:"Qui suis-je ?", c:["Je suis un attaquant égyptien.","J'ai rejoint Liverpool en 2017.","J'ai été plusieurs fois meilleur buteur de la Premier League."]},
+  en:{q:"Who am I?", c:["I am an Egyptian forward.","I joined Liverpool in 2017.","I was the Premier League's top scorer several times."]},
+  es:{q:"¿Quién soy?", c:["Soy un delantero egipcio.","Fiché por el Liverpool en 2017.","Fui máximo goleador de la Premier League varias veces."]},
+  ar:{q:"من أنا؟", c:["أنا مهاجم مصري.","انضممت إلى ليفربول عام 2017.","كنت هداف الدوري الإنجليزي الممتاز عدة مرات."], o:["محمد صلاح","محمد النني","تريزيجيه","أشرف حكيمي"]}},
+ {a:1, o:["Africa Sports","ASEC Mimosas","Stella Club d'Adjamé","SC Gagnoa"],
+  fr:{q:"Quel club suis-je ?", c:["Je suis un club d'Abidjan.","Mes couleurs sont le jaune et le noir.","J'ai remporté la Ligue des champions de la CAF en 1998."]},
+  en:{q:"Which club am I?", c:["I am a club from Abidjan.","My colours are yellow and black.","I won the CAF Champions League in 1998."]},
+  es:{q:"¿Qué club soy?", c:["Soy un club de Abiyán.","Mis colores son el amarillo y el negro.","Gané la Liga de Campeones de la CAF en 1998."]},
+  ar:{q:"أي نادٍ أنا؟", c:["أنا نادٍ من أبيدجان.","لوناي الأصفر والأسود.","فزت بدوري أبطال أفريقيا عام 1998."], o:["أفريكا سبورت","أسيك ميموزا","ستيلا كلوب دادجامي","إس سي غانيوا"]}},
+ {a:1,
+  fr:{q:"Quel pays a remporté la CAN 2023, jouée début 2024 ?", o:["Nigeria","Côte d'Ivoire","Sénégal","RD Congo"]},
+  en:{q:"Which country won the 2023 Africa Cup of Nations, played in early 2024?", o:["Nigeria","Ivory Coast","Senegal","DR Congo"]},
+  es:{q:"¿Qué país ganó la Copa Africana de Naciones 2023, jugada a inicios de 2024?", o:["Nigeria","Costa de Marfil","Senegal","RD del Congo"]},
+  ar:{q:"أي دولة فازت بكأس الأمم الأفريقية 2023 التي أقيمت في بداية 2024؟", o:["نيجيريا","ساحل العاج","السنغال","الكونغو الديمقراطية"]}},
+ {a:2,
+  fr:{q:"Quel pays a remporté la CAN 2021, jouée en 2022 ?", o:["Égypte","Cameroun","Sénégal","Algérie"]},
+  en:{q:"Which country won the 2021 Africa Cup of Nations, played in 2022?", o:["Egypt","Cameroon","Senegal","Algeria"]},
+  es:{q:"¿Qué país ganó la Copa Africana de Naciones 2021, jugada en 2022?", o:["Egipto","Camerún","Senegal","Argelia"]},
+  ar:{q:"أي دولة فازت بكأس الأمم الأفريقية 2021 التي أقيمت في 2022؟", o:["مصر","الكاميرون","السنغال","الجزائر"]}},
+ {a:1,
+  fr:{q:"Quel pays a remporté la CAN 2019 ?", o:["Sénégal","Algérie","Nigeria","Madagascar"]},
+  en:{q:"Which country won the 2019 Africa Cup of Nations?", o:["Senegal","Algeria","Nigeria","Madagascar"]},
+  es:{q:"¿Qué país ganó la Copa Africana de Naciones 2019?", o:["Senegal","Argelia","Nigeria","Madagascar"]},
+  ar:{q:"أي دولة فازت بكأس الأمم الأفريقية 2019؟", o:["السنغال","الجزائر","نيجيريا","مدغشقر"]}},
+ {a:1,
+  fr:{q:"Quel pays a accueilli la Coupe du monde 2010, la première organisée en Afrique ?", o:["Maroc","Afrique du Sud","Égypte","Nigeria"]},
+  en:{q:"Which country hosted the 2010 World Cup, the first held in Africa?", o:["Morocco","South Africa","Egypt","Nigeria"]},
+  es:{q:"¿Qué país organizó el Mundial de 2010, el primero celebrado en África?", o:["Marruecos","Sudáfrica","Egipto","Nigeria"]},
+  ar:{q:"أي دولة استضافت كأس العالم 2010، وهي الأولى في أفريقيا؟", o:["المغرب","جنوب أفريقيا","مصر","نيجيريا"]}},
+ {a:2,
+  fr:{q:"Quelle équipe africaine a atteint les demi-finales de la Coupe du monde 2022 ?", o:["Sénégal","Ghana","Maroc","Cameroun"]},
+  en:{q:"Which African team reached the 2022 World Cup semi-finals?", o:["Senegal","Ghana","Morocco","Cameroon"]},
+  es:{q:"¿Qué selección africana llegó a semifinales en el Mundial de 2022?", o:["Senegal","Ghana","Marruecos","Camerún"]},
+  ar:{q:"أي منتخب أفريقي بلغ نصف نهائي كأس العالم 2022؟", o:["السنغال","غانا","المغرب","الكاميرون"]}},
+ {a:1,
+  fr:{q:"Quel pays détient le record de victoires en CAN ?", o:["Cameroun","Égypte","Ghana","Nigeria"]},
+  en:{q:"Which country holds the record for most Africa Cup of Nations titles?", o:["Cameroon","Egypt","Ghana","Nigeria"]},
+  es:{q:"¿Qué país tiene el récord de títulos en la Copa Africana de Naciones?", o:["Camerún","Egipto","Ghana","Nigeria"]},
+  ar:{q:"أي دولة تحمل الرقم القياسي في عدد ألقاب كأس الأمم الأفريقية؟", o:["الكاميرون","مصر","غانا","نيجيريا"]}},
+ {a:1,
+  fr:{q:"Dans quel pays se trouve le club TP Mazembe ?", o:["Zambie","RD Congo","Angola","Gabon"]},
+  en:{q:"In which country is the club TP Mazembe based?", o:["Zambia","DR Congo","Angola","Gabon"]},
+  es:{q:"¿En qué país está el club TP Mazembe?", o:["Zambia","RD del Congo","Angola","Gabón"]},
+  ar:{q:"في أي دولة يقع نادي تي بي مازيمبي؟", o:["زامبيا","الكونغو الديمقراطية","أنغولا","الغابون"]}},
+ {a:1, o:["80","90","100","120"],
+  fr:{q:"Combien de minutes dure un match de football, sans prolongation ?"},
+  en:{q:"How many minutes does a football match last, without extra time?"},
+  es:{q:"¿Cuántos minutos dura un partido de fútbol, sin prórroga?"},
+  ar:{q:"كم دقيقة تستغرق مباراة كرة القدم دون وقت إضافي؟"}},
+ {a:0,
+  fr:{q:"Quel pays a remporté la Coupe du monde 2022 ?", o:["Argentine","France","Brésil","Croatie"]},
+  en:{q:"Which country won the 2022 World Cup?", o:["Argentina","France","Brazil","Croatia"]},
+  es:{q:"¿Qué país ganó el Mundial de 2022?", o:["Argentina","Francia","Brasil","Croacia"]},
+  ar:{q:"أي دولة فازت بكأس العالم 2022؟", o:["الأرجنتين","فرنسا","البرازيل","كرواتيا"]}},
+ {a:0,
+  fr:{q:"Quel pays a remporté la Coupe du monde 2018 ?", o:["France","Croatie","Belgique","Angleterre"]},
+  en:{q:"Which country won the 2018 World Cup?", o:["France","Croatia","Belgium","England"]},
+  es:{q:"¿Qué país ganó el Mundial de 2018?", o:["Francia","Croacia","Bélgica","Inglaterra"]},
+  ar:{q:"أي دولة فازت بكأس العالم 2018؟", o:["فرنسا","كرواتيا","بلجيكا","إنجلترا"]}},
+ {a:2,
+  fr:{q:"Quel pays a remporté le plus de Coupes du monde ?", o:["Allemagne","Italie","Brésil","Argentine"]},
+  en:{q:"Which country has won the most World Cups?", o:["Germany","Italy","Brazil","Argentina"]},
+  es:{q:"¿Qué país ha ganado más Mundiales?", o:["Alemania","Italia","Brasil","Argentina"]},
+  ar:{q:"أي دولة فازت بأكبر عدد من كؤوس العالم؟", o:["ألمانيا","إيطاليا","البرازيل","الأرجنتين"]}},
+ {a:2,
+  fr:{q:"Quel club a remporté le plus de Ligues des champions ?", o:["FC Barcelone","AC Milan","Real Madrid","Bayern Munich"]},
+  en:{q:"Which club has won the most Champions League titles?", o:["FC Barcelona","AC Milan","Real Madrid","Bayern Munich"]},
+  es:{q:"¿Qué club ha ganado más Ligas de Campeones?", o:["FC Barcelona","AC Milan","Real Madrid","Bayern de Múnich"]},
+  ar:{q:"أي نادٍ فاز بأكبر عدد من ألقاب دوري أبطال أوروبا؟", o:["برشلونة","ميلان","ريال مدريد","بايرن ميونخ"]}}
+];
+
+const BRAIN = [
+ {a:2, o:["Abidjan","Bouaké","Yamoussoukro","San-Pédro"],
+  fr:{q:"Quelle est la capitale politique de la Côte d'Ivoire ?"}, en:{q:"What is the political capital of Ivory Coast?"}, es:{q:"¿Cuál es la capital política de Costa de Marfil?"},
+  ar:{q:"ما هي العاصمة السياسية لساحل العاج؟", o:["أبيدجان","بواكي","ياموسوكرو","سان بيدرو"]}},
+ {a:2,
+  fr:{q:"Quel est le plus long fleuve d'Afrique ?", o:["Le Niger","Le Congo","Le Nil","Le Zambèze"]},
+  en:{q:"What is the longest river in Africa?", o:["The Niger","The Congo","The Nile","The Zambezi"]},
+  es:{q:"¿Cuál es el río más largo de África?", o:["El Níger","El Congo","El Nilo","El Zambeze"]},
+  ar:{q:"ما هو أطول نهر في أفريقيا؟", o:["نهر النيجر","نهر الكونغو","نهر النيل","نهر الزمبيزي"]}},
+ {a:1,
+  fr:{q:"Quel est le plus grand pays d'Afrique par la superficie ?", o:["RD Congo","Algérie","Soudan","Libye"]},
+  en:{q:"What is the largest country in Africa by area?", o:["DR Congo","Algeria","Sudan","Libya"]},
+  es:{q:"¿Cuál es el país más grande de África por superficie?", o:["RD del Congo","Argelia","Sudán","Libia"]},
+  ar:{q:"ما هي أكبر دولة في أفريقيا من حيث المساحة؟", o:["الكونغو الديمقراطية","الجزائر","السودان","ليبيا"]}},
+ {a:2, o:["48","52","54","60"],
+  fr:{q:"Combien de pays africains sont membres de l'ONU ?"}, en:{q:"How many African countries are members of the UN?"}, es:{q:"¿Cuántos países africanos son miembros de la ONU?"}, ar:{q:"كم دولة أفريقية عضو في الأمم المتحدة؟"}},
+ {a:1,
+  fr:{q:"Quel est le plus haut sommet d'Afrique ?", o:["Mont Kenya","Kilimandjaro","Mont Cameroun","Toubkal"]},
+  en:{q:"What is the highest mountain in Africa?", o:["Mount Kenya","Kilimanjaro","Mount Cameroon","Toubkal"]},
+  es:{q:"¿Cuál es la montaña más alta de África?", o:["Monte Kenia","Kilimanjaro","Monte Camerún","Toubkal"]},
+  ar:{q:"ما هي أعلى قمة في أفريقيا؟", o:["جبل كينيا","كليمنجارو","جبل الكاميرون","توبقال"]}},
+ {a:2,
+  fr:{q:"Quelle monnaie est utilisée en Côte d'Ivoire ?", o:["Le cédi","Le naira","Le franc CFA","Le dirham"]},
+  en:{q:"Which currency is used in Ivory Coast?", o:["The cedi","The naira","The CFA franc","The dirham"]},
+  es:{q:"¿Qué moneda se usa en Costa de Marfil?", o:["El cedi","El naira","El franco CFA","El dírham"]},
+  ar:{q:"ما هي العملة المستخدمة في ساحل العاج؟", o:["السيدي","النايرا","الفرنك الأفريقي (CFA)","الدرهم"]}},
+ {a:2, o:["24","30","32","64"],
+  fr:{q:"Quel nombre complète la suite : 2, 4, 8, 16, … ?"}, en:{q:"Which number completes the sequence: 2, 4, 8, 16, …?"}, es:{q:"¿Qué número completa la serie: 2, 4, 8, 16, …?"}, ar:{q:"ما الرقم الذي يكمل المتتالية: 2، 4، 8، 16، …؟"}},
+ {a:2, o:["11","12","13","14"],
+  fr:{q:"Quel nombre complète la suite : 1, 1, 2, 3, 5, 8, … ?"}, en:{q:"Which number completes the sequence: 1, 1, 2, 3, 5, 8, …?"}, es:{q:"¿Qué número completa la serie: 1, 1, 2, 3, 5, 8, …?"}, ar:{q:"ما الرقم الذي يكمل المتتالية: 1، 1، 2، 3، 5، 8، …؟"}},
+ {a:0, o:["5","20","50","100"],
+  fr:{q:"5 machines fabriquent 5 objets en 5 minutes. Combien de minutes faut-il à 100 machines pour fabriquer 100 objets ?"},
+  en:{q:"5 machines make 5 items in 5 minutes. How many minutes do 100 machines need to make 100 items?"},
+  es:{q:"5 máquinas fabrican 5 objetos en 5 minutos. ¿Cuántos minutos necesitan 100 máquinas para fabricar 100 objetos?"},
+  ar:{q:"5 آلات تصنع 5 قطع في 5 دقائق. كم دقيقة تحتاج 100 آلة لتصنع 100 قطعة؟"}},
+ {a:1,
+  fr:{q:"Je suis plein de trous mais je retiens l'eau. Qui suis-je ?", o:["Une passoire","Une éponge","Un filet","Un panier"]},
+  en:{q:"I am full of holes but I hold water. What am I?", o:["A colander","A sponge","A net","A basket"]},
+  es:{q:"Estoy lleno de agujeros pero retengo el agua. ¿Qué soy?", o:["Un colador","Una esponja","Una red","Una cesta"]},
+  ar:{q:"أنا مليء بالثقوب لكنني أحتفظ بالماء. من أنا؟", o:["مصفاة","إسفنجة","شبكة","سلة"]}},
+ {a:0,
+  fr:{q:"Plus on m'enlève de matière, plus je deviens grand. Qui suis-je ?", o:["Un trou","Une ombre","Un nuage","Une montagne"]},
+  en:{q:"The more you take away from me, the bigger I get. What am I?", o:["A hole","A shadow","A cloud","A mountain"]},
+  es:{q:"Cuanto más me quitan, más grande me hago. ¿Qué soy?", o:["Un agujero","Una sombra","Una nube","Una montaña"]},
+  ar:{q:"كلما أُخذ مني أكثر، أصبحت أكبر. من أنا؟", o:["حفرة","ظل","سحابة","جبل"]}},
+ {a:1,
+  fr:{q:"Qu'est-ce qui monte toujours mais ne redescend jamais ?", o:["Un ballon","L'âge","Le soleil","La fumée"]},
+  en:{q:"What always goes up but never comes down?", o:["A balloon","Age","The sun","Smoke"]},
+  es:{q:"¿Qué sube siempre pero nunca baja?", o:["Un globo","La edad","El sol","El humo"]},
+  ar:{q:"ما الذي يصعد دائماً ولا ينزل أبداً؟", o:["بالون","العمر","الشمس","الدخان"]}},
+ {a:2,
+  fr:{q:"Quelle est la capitale du Brésil ?", o:["Rio de Janeiro","São Paulo","Brasilia","Salvador"]},
+  en:{q:"What is the capital of Brazil?", o:["Rio de Janeiro","São Paulo","Brasília","Salvador"]},
+  es:{q:"¿Cuál es la capital de Brasil?", o:["Río de Janeiro","São Paulo","Brasilia","Salvador"]},
+  ar:{q:"ما هي عاصمة البرازيل؟", o:["ريو دي جانيرو","ساو باولو","برازيليا","سلفادور"]}},
+ {a:1,
+  fr:{q:"Quel est le plus grand océan du monde ?", o:["L'Atlantique","Le Pacifique","L'Indien","L'Arctique"]},
+  en:{q:"What is the largest ocean in the world?", o:["Atlantic","Pacific","Indian","Arctic"]},
+  es:{q:"¿Cuál es el océano más grande del mundo?", o:["Atlántico","Pacífico","Índico","Ártico"]},
+  ar:{q:"ما هو أكبر محيط في العالم؟", o:["المحيط الأطلسي","المحيط الهادئ","المحيط الهندي","المحيط المتجمد الشمالي"]}}
+];
+
+const isClue = it => !!it.fr.c;
+function loc(it){ const L = it[lang] || it.fr; return {q:L.q, c:L.c, o:L.o || it.o}; }
+
+/* ---------- Question du jour ---------- */
+let H = null;
+function heroItem(){ const pool = FOOT.filter(x => !isClue(x)); return pool[Math.floor(Date.now() / 86400000) % pool.length]; }
+function renderHero(){
+  const it = heroItem(), L = loc(it);
+  if(!H) H = {order: shuffle([0,1,2,3]), done:false, sel:-1, ok:false};
+  $('#hq').textContent = L.q;
+  const box = $('#hopts'); box.innerHTML = '';
+  H.order.forEach((oi, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = L.o[oi];
+    b.onclick = () => heroAnswer(i);
+    if(H.done){ b.disabled = true; if(oi === it.a) b.classList.add('good'); else if(i === H.sel) b.classList.add('bad'); }
+    box.appendChild(b);
+  });
+  $('#streak').textContent = t('streak', {n:S.streak});
+  $('#hfb').textContent = !H.done ? '' : (H.ok ? t('heroGood') : t('heroBad', {a: L.o[it.a]}));
+  tickCountdown();
+}
+function heroAnswer(k){
+  if(H.done) return;
+  const it = heroItem();
+  H.done = true; H.sel = k; H.ok = (H.order[k] === it.a);
+  S.streak++;
+  if(H.ok) addPts(15);
+  renderHero();
+}
+function tickCountdown(){
+  if(!H || !H.done){ $('#hcount').textContent = ''; return; }
+  const n = new Date(), m = new Date(n); m.setHours(24, 0, 0, 0);
+  const s = Math.floor((m - n) / 1000), f = v => String(v).padStart(2, '0');
+  $('#hcount').textContent = t('countdown', {t: f(Math.floor(s / 3600)) + ':' + f(Math.floor(s % 3600 / 60)) + ':' + f(s % 60)});
+}
+setInterval(tickCountdown, 1000);
+
+/* ---------- Quiz ---------- */
+let Q = null;
+function startQuiz(kind){
+  Q = {kind, items: shuffle(kind === 'foot' ? FOOT : BRAIN).slice(0, 8), i:0, score:0, ok:0, shown:1, locked:false, left:15, opts:[]};
+  show('quiz'); renderQ();
+}
+function addClue(){
+  const L = loc(Q.items[Q.i]);
+  const li = document.createElement('li'); li.textContent = L.c[Q.shown - 1];
+  $('#qclues').appendChild(li);
+  if(Q.shown >= L.c.length) $('#qclue').hidden = true;
+}
+function renderQ(){
+  const it = Q.items[Q.i], L = loc(it);
+  Q.locked = false; Q.shown = 1; Q.left = 15;
+  $('#qcount').textContent = t('qCount', {i:Q.i + 1, n:Q.items.length});
+  $('#qtitle').textContent = L.q;
+  $('#qclues').innerHTML = '';
+  if(L.c){ $('#qclue').hidden = false; addClue(); } else { $('#qclue').hidden = true; }
+  Q.opts = shuffle(L.o.map((tx, k) => ({t:tx, ok:k === it.a})));
+  const box = $('#qopts'); box.innerHTML = '';
+  Q.opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = o.t;
+    b.onclick = () => answer(i);
+    box.appendChild(b);
+  });
+  $('#qfb').textContent = ''; $('#qnext').hidden = true;
+  $('#qbar').style.width = '100%';
+  const t0 = Date.now();
+  every(() => {
+    Q.left = Math.max(0, 15 - (Date.now() - t0) / 1000);
+    $('#qbar').style.width = (Q.left / 15 * 100) + '%';
+    if(Q.left <= 0) answer(-1);
+  }, 100);
+}
+$('#qclue').onclick = () => {
+  const L = loc(Q.items[Q.i]);
+  if(Q.locked || !L.c || Q.shown >= L.c.length) return;
+  Q.shown++; addClue();
+};
+function answer(k){
+  if(Q.locked) return;
+  Q.locked = true; clearTimers();
+  const it = Q.items[Q.i];
+  [...$('#qopts').children].forEach((b, i) => {
+    b.disabled = true;
+    if(Q.opts[i].ok) b.classList.add('good'); else if(i === k) b.classList.add('bad');
+  });
+  $('#qclue').hidden = true;
+  if(k >= 0 && Q.opts[k].ok){
+    let p = 10 + Math.ceil(Q.left / 3);
+    if(isClue(it)) p = Math.max(5, p - 3 * (Q.shown - 1));
+    Q.score += p; Q.ok++;
+    $('#qfb').textContent = t('qGood', {p});
+  } else {
+    $('#qfb').textContent = t(k === -1 ? 'qTime' : 'qWrong') + ' ' + t('qAnswer', {a: Q.opts.find(o => o.ok).t});
+  }
+  $('#qnext').textContent = t(Q.i + 1 < Q.items.length ? 'qNext' : 'qSee');
+  $('#qnext').hidden = false;
+}
+$('#qnext').onclick = () => {
+  if(Q.i + 1 < Q.items.length){ Q.i++; renderQ(); return; }
+  const kind = Q.kind;
+  finish({
+    emoji: kind === 'foot' ? '⚽' : '🧠',
+    title: t(kind === 'foot' ? 'resFoot' : 'resBrain'),
+    pts: Q.score,
+    detail: t('dCorrect', {ok:Q.ok, n:Q.items.length}),
+    again: () => startQuiz(kind)
+  });
+};
+
+/* ---------- Mémoire ---------- */
+let M = null;
+function startMemory(){
+  const em = ['⚽','🏆','🥅','🧤','👟','🏟️'];
+  show('memory');
+  M = {cards: shuffle([...em, ...em]), open:[], matched:0, moves:0, lock:false, t0:null};
+  $('#mmoves').textContent = '0';
+  const g = $('#mgrid'); g.innerHTML = '';
+  M.cards.forEach((e, i) => {
+    const b = document.createElement('button');
+    b.className = 'mc'; b.textContent = '?';
+    b.setAttribute('aria-label', t('cardHid', {i:i + 1}));
+    b.onclick = () => flip(i, b);
+    g.appendChild(b);
+  });
+}
+function flip(i, b){
+  if(M.lock || b.classList.contains('up')) return;
+  if(!M.t0) M.t0 = Date.now();
+  b.classList.add('up'); b.textContent = M.cards[i]; b.setAttribute('aria-label', t('card', {e:M.cards[i]}));
+  M.open.push([i, b]);
+  if(M.open.length < 2) return;
+  M.moves++; $('#mmoves').textContent = M.moves;
+  const first = M.open[0], second = M.open[1];
+  if(M.cards[first[0]] === M.cards[second[0]]){
+    first[1].classList.add('done'); second[1].classList.add('done');
+    M.open = []; M.matched++;
+    if(M.matched === 6){
+      const sec = Math.round((Date.now() - M.t0) / 1000);
+      const pts = Math.max(10, 80 - M.moves * 3 - sec);
+      later(() => finish({emoji:'🧩', title:t('resMem'), pts, detail:t('dMem', {m:M.moves, s:sec}), again:startMemory}), 500);
+    }
+  } else {
+    M.lock = true;
+    later(() => {
+      [first, second].forEach(x => { x[1].classList.remove('up'); x[1].textContent = '?'; });
+      M.open = []; M.lock = false;
+    }, 800);
+  }
+}
+
+/* ---------- Rapidité ---------- */
+let X = null;
+function hud(){
+  $('#xtime').textContent = t('timeLbl', {n:Math.max(0, X.left)});
+  $('#xscore').textContent = t('scoreLbl', {n:Math.max(0, X.hits * 2 - X.miss * 3)});
+}
+function startSpeed(){
+  show('speed');
+  X = {hits:0, miss:0, left:15, over:false, to:null};
+  $('#arena').innerHTML = ''; hud();
+  every(() => {
+    X.left--; hud();
+    if(X.left <= 0){
+      X.over = true; clearTimers();
+      const pts = Math.max(0, X.hits * 2 - X.miss * 3);
+      finish({emoji:'⚡', title:t('resSpeed'), pts, detail:t('dSpeed', {h:X.hits, m:X.miss}), again:startSpeed});
+    }
+  }, 1000);
+  spawn();
+}
+function spawn(){
+  if(X.over) return;
+  const arena = $('#arena'); arena.innerHTML = '';
+  const bad = Math.random() < 0.28;
+  const b = document.createElement('button');
+  b.className = 'tg' + (bad ? ' red' : '');
+  b.textContent = bad ? '🟥' : '⚽';
+  b.setAttribute('aria-label', t(bad ? 'redCard' : 'ball'));
+  b.style.left = (Math.random() * 78) + '%';
+  b.style.top = (Math.random() * 78) + '%';
+  b.onclick = () => {
+    if(X.over) return;
+    if(bad) X.miss++; else X.hits++;
+    hud(); clearTimeout(X.to); spawn();
+  };
+  arena.appendChild(b);
+  X.to = later(spawn, 800);
+}
+
+/* ---------- Résultat et pub récompensée (simulation) ---------- */
+function finish(r){
+  clearTimers();
+  S.earned = r.pts; S.again = r.again;
+  S.games++; S.best = Math.max(S.best, r.pts);
+  addPts(r.pts);
+  $('#remoji').textContent = r.emoji;
+  $('#rtitle').textContent = r.title;
+  $('#rpts').textContent = t('gained', {n:r.pts});
+  $('#rdetail').textContent = r.detail;
+  $('#rdouble').hidden = (r.pts === 0);
+  show('result');
+}
+$('#ragain').onclick = () => { if(S.again) S.again(); };
+$('#rdouble').onclick = () => {
+  $('#rdouble').hidden = true;
+  $('#adov').hidden = false; $('#adclaim').hidden = true;
+  let n = 3; $('#adtxt').textContent = t('adEnds', {n});
+  const id = setInterval(() => {
+    n--;
+    if(n > 0){ $('#adtxt').textContent = t('adEnds', {n}); }
+    else { clearInterval(id); $('#adtxt').textContent = t('adDone'); $('#adclaim').hidden = false; $('#adclaim').focus(); }
+  }, 1000);
+};
+$('#adclaim').onclick = () => {
+  $('#adov').hidden = true;
+  addPts(S.earned);
+  $('#rpts').textContent = t('gained', {n:S.earned * 2});
+};
+
+/* ---------- Classement ---------- */
+const BOTS = [['Kouadio','🇨🇮',1240],['Aminata','🇸🇳',1105],['Moussa','🇲🇱',980],['Fatou','🇧🇫',870],['Yao','🇨🇮',760],['Seydou','🇬🇳',640],['Awa','🇨🇲',520],['Ibrahim','🇳🇬',410],['Mariam','🇨🇮',300],['Adama','🇧🇫',260],['Kofi','🇬🇭',210],['Binta','🇬🇳',170],['Eric','🇨🇮',130],['Nadia','🇨🇲',90]];
+const POOLCFG = {amount:25000, start:'', end:'', msg:''};
+const WINNERS = 5;
+const SHARES = [0.40, 0.25, 0.15, 0.10, 0.10];
+const prize = i => Math.floor(POOLCFG.amount * SHARES[i]);
+function fmtDate(iso, loc){ return new Date(iso + 'T00:00:00').toLocaleDateString(loc || NUMLOC[lang], {day:'numeric', month:'long', year:'numeric'}); }
+function ranking(){
+  const rows = BOTS.map(([n, f, p]) => ({n, f, p}));
+  rows.push({n:dispName(), f:flag(S.country), p:S.total, me:true});
+  rows.sort((a, b) => b.p - a.p);
+  return rows;
+}
+function renderRank(){
+  const ol = $('#ranklist'); ol.innerHTML = '';
+  ranking().forEach((r, i) => {
+    const li = document.createElement('li');
+    if(r.me) li.className = 'me';
+    const pz = i < WINNERS ? '<small>' + t('fcfa', {n:fmt(prize(i))}) + '</small>' : '';
+    li.innerHTML = '<span class="n">' + (i + 1) + '</span><span aria-hidden="true">' + r.f + '</span><span class="nm">' + esc(r.n) + pz + '</span><span>' + r.p + ' ' + esc(t('pts')) + '</span>';
+    ol.appendChild(li);
+  });
+}
+
+/* ---------- Cagnotte mensuelle (simulation) ---------- */
+const PAY = [['om','Orange Money'],['momo','MTN MoMo'],['moov','Moov Money'],['wave','Wave'],['co','Orange',1],['cm','MTN',1],['cv','Moov',1]];
+const payLabel = p => p[2] ? t('payCredit', {o:p[1]}) : p[1];
+function renderPool(){
+  const rows = ranking(), pos = rows.findIndex(r => r.me);
+  $('#poolamt').textContent = t('fcfa', {n:fmt(POOLCFG.amount)});
+  const now = new Date();
+  const sd = POOLCFG.start ? new Date(POOLCFG.start + 'T00:00:00') : null;
+  const ed = POOLCFG.end ? new Date(POOLCFG.end + 'T23:59:59') : null;
+  if(sd && now < sd) $('#pooldays').textContent = t('poolStarts', {d:fmtDate(POOLCFG.start)});
+  else if(ed && now > ed) $('#pooldays').textContent = t('poolEnded');
+  else {
+    const end = ed || new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    const d = Math.ceil((end - now) / 86400000);
+    $('#pooldays').textContent = d > 1 ? t('days', {n:d}) : t('lastDay');
+  }
+  const hasMsg = !!POOLCFG.msg, hasDates = !!(POOLCFG.start && POOLCFG.end);
+  $('#poolannounce').hidden = !(hasMsg || hasDates);
+  $('#poolmsg').textContent = POOLCFG.msg; $('#poolmsg').hidden = !hasMsg;
+  $('#pooldates').textContent = hasDates ? t('poolDates', {s:fmtDate(POOLCFG.start), e:fmtDate(POOLCFG.end)}) : '';
+  $('#myrank').textContent = t('myRank', {r:pos + 1, p:S.total});
+  $('#mynext').textContent = pos < WINNERS ? t('topTen', {n:fmt(prize(pos))}) : t('needPts', {n:rows[WINNERS - 1].p - S.total + 1});
+  const li = (k, i) => '<li><span>' + esc(t(k)) + '</span><strong>' + esc(t('fcfa', {n:fmt(prize(i))})) + '</strong></li>';
+  $('#prizes').innerHTML = li('p1', 0) + li('p2', 1) + li('p3', 2) + li('p4', 3) + li('p5', 4);
+  $('#pyop').innerHTML = PAY.map(p => '<option value="' + p[0] + '">' + esc(payLabel(p)) + '</option>').join('');
+  $('#pyop').value = S.payout;
+  $('#pyphone').textContent = S.phone ? t('phoneSet', {p:S.phone}) : t('phoneNone');
+  $('#pyerr').textContent = ''; $('#pyok').textContent = '';
+}
+$('#pyform').addEventListener('submit', e => {
+  e.preventDefault();
+  if(S.phone.replace(/\D/g, '').length < 8){ $('#pyerr').textContent = t('needPhone'); $('#pyok').textContent = ''; return; }
+  S.payout = $('#pyop').value;
+  const p = PAY.find(x => x[0] === S.payout);
+  $('#pyerr').textContent = '';
+  $('#pyok').textContent = t('savedMsg', {o:payLabel(p), p:S.phone});
+});
+$('#wdemo').onclick = () => { addPts(500); renderPool(); };
+
+/* ---------- Profil ---------- */
+const CONTINENTS = {
+  africa:['CI','SN','ML','BF','GN','CM','BJ','TG','NE','NG','GH','MA','DZ','TN','EG','CD','CG','GA','ZA','KE'],
+  europe:['FR','BE','CH','ES','PT','IT','DE','GB','NL'],
+  america:['US','CA','BR','MX','AR','CO','HT','CL'],
+  asia:['SA','AE','QA','LB','TR','IN','CN','JP'],
+  oceania:['AU','NZ']
+};
+const LEVELS = [[0,'lv0'],[100,'lv1'],[500,'lv2'],[1000,'lv3']];
+function countryName(c){ try { return new Intl.DisplayNames([lang], {type:'region'}).of(c) || c; } catch(e){ return c; } }
+function fillContinents(sel = '#pcont'){
+  $(sel).innerHTML = Object.keys(CONTINENTS).map(k => '<option value="' + k + '">' + esc(t('cont_' + k)) + '</option>').join('');
+}
+function fillCountries(cont, sel = '#pcountry'){
+  $(sel).innerHTML = CONTINENTS[cont].map(c => '<option value="' + c + '">' + esc(flag(c) + ' ' + countryName(c)) + '</option>').join('');
+}
+$('#pcont').onchange = () => fillCountries($('#pcont').value);
+function renderProfile(){
+  const name = dispName();
+  $('#pav').textContent = (name.trim().charAt(0) || '?').toUpperCase();
+  $('#pnamebig').textContent = name;
+  let lv = LEVELS[0][1];
+  LEVELS.forEach(l => { if(S.total >= l[0]) lv = l[1]; });
+  $('#plevel').textContent = t(lv);
+  $('#st-total').textContent = S.total; $('#st-streak').textContent = S.streak;
+  $('#st-games').textContent = S.games; $('#st-best').textContent = S.best;
+  $('#reflink').value = 'https://africachallenge.example/?ref=' + S.refCode;
+  $('#ref-n').textContent = S.refCount; $('#ref-p').textContent = S.refCount * REF_POINTS;
+  $('#refok').textContent = '';
+  fillContinents(); $('#pcont').value = S.continent;
+  fillCountries(S.continent); $('#pcountry').value = S.country;
+  $('#pname').value = S.name || ''; $('#pname').placeholder = t('player');
+  $('#pphone').value = S.phone;
+  $('#perr').textContent = ''; $('#pok').textContent = '';
+}
+$('#pform').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#pname').value.trim(), phone = $('#pphone').value.trim();
+  const digits = phone.replace(/\D/g, '');
+  let err = '';
+  if(name && name.length < 2) err = t('errNick');
+  else if(phone && !/^[+\d\s().-]+$/.test(phone)) err = t('errChars');
+  else if(phone && digits.length < 8) err = t('errPhone');
+  if(err){ $('#perr').textContent = err; $('#pok').textContent = ''; return; }
+  S.name = name || null; S.continent = $('#pcont').value; S.country = $('#pcountry').value; S.phone = phone;
+  renderProfile();
+  $('#pok').textContent = t('profSaved');
+});
+
+/* ---------- Connexion (simulation) ---------- */
+const SAVE = ['pts','total','streak','games','best','name','continent','country','phone','payout','onboarded','refCode','refCount','referredBy'];
+function saveAcc(){
+  const a = ACCOUNTS[S.email]; if(!a) return;
+  SAVE.forEach(k => { a.d[k] = S[k]; }); a.d.lang = lang;
+}
+function resetUser(){
+  Object.assign(S, {pts:0, total:0, streak:0, games:0, best:0, name:null, continent:'africa', country:'CI', phone:'', payout:'om', onboarded:!WELCOME_ON, refCode:genCode(), refCount:0, referredBy:''});
+  $('#pts').textContent = '0';
+  $('#obname').value = ''; $('#obcont').innerHTML = ''; $('#obcountry').innerHTML = '';
+  H = null;
+}
+function startSession(email, isNew){
+  S.authed = true; S.email = email;
+  if(!isNew){
+    const d = ACCOUNTS[email].d;
+    SAVE.forEach(k => { if(d[k] !== undefined) S[k] = d[k]; });
+    $('#pts').textContent = S.pts;
+    if(d.lang && d.lang !== lang) applyLang(d.lang);
+  }
+  renderHero();
+  show(S.onboarded ? 'home' : 'welcome');
+  if(S.view === 'welcome') renderWelcome();
+}
+let authMode = 'login';
+function setAuthMode(m){
+  authMode = m;
+  const su = (m === 'signup');
+  $('#tab-login').setAttribute('aria-selected', String(!su));
+  $('#tab-signup').setAttribute('aria-selected', String(su));
+  $('#f-terms').hidden = !su;
+  $('#apass').autocomplete = su ? 'new-password' : 'current-password';
+  $('#asubmit').textContent = t(su ? 'authCreateBtn' : 'authLoginBtn');
+  $('#aerr').textContent = '';
+}
+$('#tab-login').onclick = () => setAuthMode('login');
+$('#tab-signup').onclick = () => setAuthMode('signup');
+$('#aform').addEventListener('submit', e => {
+  e.preventDefault();
+  const mail = $('#amail').value.trim().toLowerCase(), pass = $('#apass').value, su = (authMode === 'signup');
+  let err = '';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) err = t('authErrMail');
+  else if(pass.length < 6) err = t('authErrPass');
+  else if(su && !$('#aterms').checked) err = t('authErrTerms');
+  else if(su && ACCOUNTS[mail]) err = t('authErrExists');
+  else if(!su && (!ACCOUNTS[mail] || ACCOUNTS[mail].pass !== pass)) err = t('authBad');
+  $('#aerr').textContent = err;
+  if(err) return;
+  $('#aform').reset(); setAuthMode('login');
+  if(su){ resetUser(); ACCOUNTS[mail] = {pass, d:{}}; startSession(mail, true); }
+  else startSession(mail, false);
+});
+$('#agoogle').onclick = () => {
+  const mail = 'demo.google@example.com';
+  if(ACCOUNTS[mail]) startSession(mail, false);
+  else { resetUser(); ACCOUNTS[mail] = {pass:'', d:{}}; startSession(mail, true); }
+};
+$('#plogout').onclick = () => {
+  saveAcc();
+  S.authed = false; S.email = '';
+  resetUser(); renderHero();
+  show('auth');
+};
+
+/* ---------- Écran de bienvenue ---------- */
+function renderWelcome(){
+  const name = $('#obname').value;
+  const cont = $('#obcont').value || S.continent, ctry = $('#obcountry').value || S.country;
+  $('#wlangs').innerHTML = LANGS.map(l => '<button type="button" data-l="' + l[0] + '" aria-pressed="' + (l[0] === lang) + '">' + l[1] + '</button>').join('');
+  fillContinents('#obcont'); $('#obcont').value = cont;
+  fillCountries(cont, '#obcountry'); $('#obcountry').value = ctry;
+  $('#obname').value = name; $('#obname').placeholder = t('player');
+  $('#oberr').textContent = '';
+}
+$('#wlangs').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if(b) applyLang(b.dataset.l); });
+$('#obcont').onchange = () => fillCountries($('#obcont').value, '#obcountry');
+$('#obform').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#obname').value.trim();
+  if(name.length < 2){ $('#oberr').textContent = t('errNick'); return; }
+  const ref = $('#obref').value.trim().toUpperCase();
+  if(ref && ref === S.refCode){ $('#oberr').textContent = t('refOwn'); return; }
+  if(ref && !/^AC-[A-Z0-9]{5}$/.test(ref)){ $('#oberr').textContent = t('refBad'); return; }
+  S.referredBy = ref;
+  S.name = name; S.continent = $('#obcont').value; S.country = $('#obcountry').value;
+  S.onboarded = true; saveAcc();
+  show('home');
+});
+
+$('#refcopy').onclick = async () => {
+  const inp = $('#reflink'); let ok = false;
+  try { await navigator.clipboard.writeText(inp.value); ok = true; }
+  catch(e){ try { inp.select(); ok = document.execCommand('copy'); } catch(e2){} }
+  $('#refok').textContent = t(ok ? 'refCopied' : 'refManual');
+};
+$('#refdemo').onclick = () => { S.refCount++; addPts(REF_POINTS); renderProfile(); };
+
+/* ---------- Admin (créateur) : démonstration ---------- */
+const PAID = new Set();
+function renderAdminForm(){
+  $('#adamt').value = POOLCFG.amount; $('#adstart').value = POOLCFG.start; $('#adend').value = POOLCFG.end; $('#admsg').value = POOLCFG.msg;
+  $('#aderr').textContent = ''; $('#adok').textContent = '';
+}
+function renderAdminWinners(){
+  $('#adwint').textContent = 'Les ' + WINNERS + ' gagnants du moment';
+  const rows = ranking().slice(0, WINNERS);
+  $('#adwin').innerHTML = rows.map((r, i) => {
+    const key = r.me ? '__me' : r.n, paid = PAID.has(key);
+    const contact = r.me ? ((S.phone || 'numéro non renseigné') + ', ' + payLabel(PAY.find(x => x[0] === S.payout))) : 'numéro non renseigné (démo)';
+    return '<li><span><b>' + (i + 1) + '. ' + r.f + ' ' + esc(r.n) + '</b><br>' + r.p + ' pts, ' + fmt(prize(i)) + ' FCFA<br><small>' + esc(contact) + '</small></span>'
+      + '<button type="button" class="paybtn" data-pay="' + esc(key) + '" aria-pressed="' + paid + '">' + (paid ? 'Payé ✓' : 'Marquer payé') + '</button></li>';
+  }).join('');
+}
+function renderAdmin(){ renderAdminForm(); renderAdminWinners(); }
+$('#adwin').addEventListener('click', e => {
+  const b = e.target.closest('[data-pay]'); if(!b) return;
+  const k = b.dataset.pay; if(PAID.has(k)) PAID.delete(k); else PAID.add(k);
+  renderAdminWinners();
+});
+$('#adgen').onclick = () => {
+  const st = $('#adstart').value, en = $('#adend').value;
+  if(!st || !en){ $('#aderr').textContent = "Choisis d'abord la date de début et la date de fin."; return; }
+  $('#aderr').textContent = '';
+  $('#admsg').value = 'La cagnotte commence le ' + fmtDate(st, 'fr-FR') + ' et se termine le ' + fmtDate(en, 'fr-FR') + '. Les ' + WINNERS + ' meilleurs joueurs gagneront des prix !';
+};
+$('#adform').addEventListener('submit', e => {
+  e.preventDefault();
+  const amt = parseInt($('#adamt').value, 10), st = $('#adstart').value, en = $('#adend').value, msg = $('#admsg').value.trim();
+  let err = '';
+  if(!(amt > 0)) err = 'Entre un montant supérieur à 0.';
+  else if((st && !en) || (!st && en)) err = 'Entre la date de début et la date de fin.';
+  else if(st && en && en < st) err = 'La date de fin doit être après la date de début.';
+  $('#aderr').textContent = err; $('#adok').textContent = '';
+  if(err) return;
+  POOLCFG.amount = amt; POOLCFG.start = st; POOLCFG.end = en; POOLCFG.msg = msg;
+  renderAdminWinners();
+  $('#adok').textContent = "Publié : les joueurs voient ce message dans l'onglet Cagnotte.";
+});
+$('#adclear').onclick = () => {
+  POOLCFG.msg = ''; $('#admsg').value = '';
+  $('#aderr').textContent = ''; $('#adok').textContent = 'Message retiré.';
+};
+$('#admtoggle').onchange = e => {
+  S.isAdmin = e.target.checked;
+  $('#navadmin').hidden = !S.isAdmin;
+  document.querySelector('.nav').classList.toggle('has-admin', S.isAdmin);
+};
+
+/* ---------- Application de la langue ---------- */
+$('#lang').innerHTML = LANGS.map(l => '<option value="' + l[0] + '">' + l[1] + '</option>').join('');
+function applyLang(l){
+  lang = l;
+  const d = document.documentElement; d.lang = l; d.dir = (l === 'ar') ? 'rtl' : 'ltr';
+  $('#lang').value = l;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  $('#adov').setAttribute('aria-label', t('adVid'));
+  renderHero();
+  setAuthMode(authMode);
+  if(S.view === 'welcome') renderWelcome();
+  else if(['quiz','memory','speed','result'].includes(S.view)) show('home');
+  else if(S.view === 'rank') renderRank();
+  else if(S.view === 'pool') renderPool();
+  else if(S.view === 'profile') renderProfile();
+}
+$('#lang').onchange = e => applyLang(e.target.value);
+
+/* ---------- Navigation ---------- */
+document.addEventListener('click', e => {
+  const g = e.target.closest('[data-go]');
+  if(g){ show(g.dataset.go); return; }
+  const s = e.target.closest('[data-start]');
+  if(s){
+    const k = s.dataset.start;
+    if(k === 'foot' || k === 'brain') startQuiz(k);
+    else if(k === 'memory') startMemory();
+    else if(k === 'speed') startSpeed();
+  }
+});
+const nl = (navigator.language || 'fr').slice(0, 2);
+applyLang(LANGS.some(l => l[0] === nl) ? nl : 'fr');
+$('#plogout').hidden = !LOGIN_ON;
+show('home');
+if(S.view === 'welcome') renderWelcome();
+const qref = new URLSearchParams(location.search).get('ref');
+if(qref) $('#obref').value = qref.toUpperCase();
+</script>
+</body>
+</html>
